@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDUK island</title>
+<meta name="claude:search" content="EDUK island is a learning game for children aged 4 to 12. A child grows six gardens on an island by playing short mini-games for reading, numbers, memory puzzles, feelings, creative ideas and calm breathing. It uses spaced review, adaptive difficulty and gentle effort-based feedback, with a grown-ups area for settings and progress. Playable in English or German (Deutsch), with child profiles, story reading, rhymes and a rule-switching focus game. Similar to an educational app or a kids' brain-training game.">
+<meta name="theme-color" content="#2a8fd6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e0,#0d1b2e);--ink:light-dark(#1d2a3a,#f3efe4);--mut:light-dark(#566273,#aab5c3);--card:light-dark(#ffffff,#15263d);--line:light-dark(#ecdcb6,#2a3d58);--sea:light-dark(#2a8fd6,#174a7a);--sea2:light-dark(#5fb3ea,#1f5d94);--coral:#ff6b4a;--coralT:light-dark(#d9452a,#ff8a6e);--leaf:#3fa34d;--good:light-dark(#e6f6e3,#173a24);--goodI:light-dark(#1f6b2b,#9ee0a6);--nope:light-dark(#fff0e6,#3d2516);--nopeI:light-dark(#9a3b12,#ffc19e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fred{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.top{display:flex;align-items:center;gap:12px;padding:12px max(16px,calc(50% - 600px));background:var(--sea);color:#fff}
+.logo{font:700 30px Fredoka,sans-serif;letter-spacing:.5px;margin-right:auto;background:none;border:0;color:#fff;padding:0}
+.pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:99px;padding:6px 14px;font-weight:800}
+.pill.bump{animation:bump .5s}
+@keyframes bump{50%{transform:scale(1.25)}}
+.top .ghost+.ghost{margin-left:0}
+.ghost{background:transparent;border:2px solid rgba(255,255,255,.7);border-radius:99px;padding:8px 16px;min-height:44px;color:#fff;font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+.btn{background:var(--coral);color:#fff;border:0;border-radius:18px;padding:14px 26px;min-height:52px;font:600 21px Fredoka,sans-serif;box-shadow:0 4px 0 #c94a2d}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c94a2d}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.home{display:grid;gap:18px;padding-top:18px}
+.hero{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+.isle{width:100%;border-radius:28px;display:block;background:var(--sea)}
+.isle .gd{cursor:pointer}
+.isle .gd:hover .soil,.isle .gd:focus .soil{stroke:#fff;stroke-width:4}
+.isle text{font:600 19px Fredoka,sans-serif;fill:#1d2a3a;paint-order:stroke;stroke:#fff6e0;stroke-width:5px}
+.note{color:var(--mut);font-size:15px;margin:0}
+.rest{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 20px}
+.play{padding-top:16px;display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.chip{display:flex;align-items:center;gap:8px;font:600 22px Fredoka,sans-serif}
+.chip i{width:18px;height:18px;border-radius:50%;display:inline-block}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots b{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots b.on{background:var(--coral)}.dots b.done{background:var(--leaf)}
+.stop{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,4vw,36px);box-shadow:0 6px 0 var(--line);display:grid;gap:18px;justify-items:center;text-align:center}
+.sub{color:var(--mut);font-weight:700;font-size:15px;margin:0}
+.qhead{display:grid;gap:10px;justify-items:center}
+.pic{font-size:clamp(72px,14vw,110px);line-height:1}
+.prompt{font:600 clamp(22px,3.4vw,30px)/1.25 Fredoka,sans-serif;margin:0;max-width:30ch}
+.story{font-size:20px;max-width:46ch;margin:0;background:var(--bg);border-radius:18px;padding:14px 18px}
+.spk{background:var(--bg);border:2px solid var(--line);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;color:var(--sea)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;width:100%;max-width:760px}
+.opts.big{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));max-width:520px}
+.opt{background:var(--bg);border:3px solid var(--line);border-radius:20px;padding:14px 16px;min-height:64px;font:600 21px Fredoka,sans-serif}
+.opts.big .opt{font-size:46px;min-height:100px}
+.opt .em{font-size:34px;display:block}
+.opt.right{background:var(--good);border-color:var(--leaf)}
+.opt.wrong{background:var(--nope);border-color:var(--coral)}
+.fb{width:100%;max-width:640px;border-radius:20px;display:grid;gap:12px;justify-items:center}
+.fb:empty{display:none}
+.fb.good{background:var(--good);color:var(--goodI);padding:16px}
+.fb.nope{background:var(--nope);color:var(--nopeI);padding:16px}
+.fb p{margin:0;font-size:19px;font-weight:700}
+.slots,.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.slot{width:64px;height:72px;border:3px dashed var(--line);background:var(--bg);border-radius:16px;font:600 38px Fredoka,sans-serif}
+.tile{width:64px;height:64px;border:0;background:var(--sea);color:#fff;border-radius:16px;font:600 34px Fredoka,sans-serif;box-shadow:0 4px 0 #1b6aa6}
+.tile:disabled{opacity:.25}
+.nl{width:100%;max-width:760px;touch-action:manipulation}
+.nl text{font:600 22px Fredoka,sans-serif;fill:var(--ink)}
+.disp{font:600 48px Fredoka,sans-serif;min-width:160px;border-bottom:4px solid var(--line);padding:0 10px}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:10px}
+.key{height:64px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font:600 28px Fredoka,sans-serif}
+.key.go{background:var(--leaf);color:#fff;border:0;font-size:20px}
+.key:disabled{opacity:.4}
+.grid{display:grid;gap:12px;width:100%;max-width:420px}
+.g4{grid-template-columns:repeat(2,1fr)}.g6{grid-template-columns:repeat(3,1fr)}.g9{grid-template-columns:repeat(3,1fr)}
+.padb{aspect-ratio:1;border-radius:22px;border:3px solid var(--line);background:var(--bg);display:grid;place-items:center;transition:transform .12s,background .12s}
+.padb svg{width:62%;height:62%;opacity:.5;transition:opacity .12s}
+.padb.lit{transform:scale(1.08);background:var(--c)}
+.padb.lit svg{opacity:1}
+.padb.lit svg *{fill:#fff}
+.balloon{width:min(260px,70vw);height:min(300px,80vw)}
+.balloon circle{transform-origin:130px 130px;transition:transform 4s ease-in-out}
+.stars{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:420px;font-size:40px}
+.idea-in{display:flex;gap:10px;width:100%;max-width:560px}
+.idea-in input{flex:1;font:inherit;font-size:18px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
+.ilist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:700px}
+.ilist button{background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700}
+.ilist button.fav{background:var(--good);border-color:var(--leaf)}
+.tbar{width:100%;max-width:560px;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--sea2);transition:width 1s linear}
+.age{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;width:100%;max-width:640px}
+.age button{background:var(--bg);border:3px solid var(--line);border-radius:24px;padding:22px 10px;font:600 32px Fredoka,sans-serif}
+.age button span{display:block;font:700 15px Nunito,sans-serif;color:var(--mut);margin-top:4px}
+.age button.on{border-color:var(--coral)}
+.parent{text-align:left;justify-items:stretch}
+.parent h2{font-size:32px}.parent h3{font-size:22px;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg button{background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}
+.seg button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+ul.why{margin:0;padding-left:20px}ul.why li{margin:4px 0}
+.gate input{font:inherit;font-size:22px;width:140px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:16px;font-weight:700;transition:transform .3s,opacity .3s;opacity:0;pointer-events:none;max-width:90vw;text-align:center;z-index:5}
+#toast.on{transform:translate(-50%,0);opacity:1}
+.big2{font:600 clamp(28px,4vw,40px) Fredoka,sans-serif;margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="logo" id="logo" aria-label="EDUK home">EDUK</button>
+  <span class="pill" id="seeds" title="Seeds you have grown"><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M9 1C4 7 2 11 2 14a7 7 0 0 0 14 0c0-3-2-7-7-13z" fill="#ffd34d"/></svg><span id="seedN">0</span></span>
+  <button class="ghost" id="lang">Deutsch</button>
+  <button class="ghost" id="grown">Grown-ups</button>
+</header>
+<main id="app"><p>Loading EDUK island…</p></main>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const KEY='eduk-v2',OLD='eduk-v1';
+const GPOS={word:['#ff6b4a',175,205],number:['#f4b400',400,150],puzzle:['#8e5bd6',625,205],heart:['#e8457a',190,365],idea:['#ff9a1f',400,400],calm:['#2a9fd6',612,365]};
+const GARD={story:'word',rhyme:'word',switch:'puzzle',warm:'word'};
+const gardOf=k=>GARD[k]||k;
+const navDe=(navigator.language||'').toLowerCase().startsWith('de');
+const BUDDY=['#ff8a5c','#5fb3ea','#9b6cd8','#43a047','#f4b400','#e8457a'];
+const LV0=()=>({word:1,number:1,puzzle:0,heart:1,sw:0});
+const fresh=(name,col)=>({name:name||'',buddy:col||BUDDY[0],age:null,lang:navDe?'de':'en',seeds:0,xp:{word:0,number:0,puzzle:0,heart:0,idea:0,calm:0},lv:LV0(),hist:{word:[],number:[],heart:[]},items:{},limit:15,voice:true,sound:true,sessions:0,ideas:[],used:{d:0,ms:0},best:0,log:{}});
+let DB=null,S=null;
+try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB||typeof DB!=='object'||!DB.profiles||typeof DB.profiles!=='object'){
+  DB={cur:'p1',profiles:{}};let old=null;
+  try{old=JSON.parse(localStorage.getItem(OLD))}catch(e){}
+  if(old&&typeof old==='object'&&old.age)DB.profiles.p1=old;
+}
+function useProfile(id){
+  DB.cur=id;S=Object.assign(fresh(),DB.profiles[id]||{});
+  S.lv=Object.assign(LV0(),S.lv);S.log=S.log&&typeof S.log==='object'?S.log:{};
+  if(S.lang!=='de'&&S.lang!=='en')S.lang='en';DB.profiles[id]=S;
+}
+const pids=()=>Object.keys(DB.profiles);
+if(!DB.profiles[DB.cur]&&pids().length)DB.cur=pids()[0];
+if(DB.profiles[DB.cur])useProfile(DB.cur);else S=fresh();
+const save=()=>{if(DB.profiles[DB.cur])DB.profiles[DB.cur]=S;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+function logDay(f){const d=today();const L=S.log[d]||(S.log[d]={m:0,c:0,t:0});f(L);const ks=Object.keys(S.log).map(Number).sort((a,b)=>a-b);while(ks.length>40)delete S.log[ks.shift()]}
+
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,'');
+let epoch=0;
+const later=(f,ms)=>{const e=epoch;setTimeout(()=>{if(e===epoch)f()},ms)};
+
+/* ---------- text in both languages ---------- */
+const STR={
+en:{
+ grown:'Grown-ups',langBtn:'Deutsch',seedsT:'Seeds you have grown',home:'EDUK home',
+ g:{word:['Word Garden','Sound Catcher'],number:['Number Garden','Number Path'],puzzle:['Puzzle Garden','Glow Sequence'],heart:['Heart Garden','Feelings Detective'],idea:['Idea Garden','Idea Burst'],calm:['Calm Garden','Balloon Breath'],story:['Word Garden','Story Reader'],rhyme:['Word Garden','Rhyme Time'],switch:['Puzzle Garden','Rule Switch']},
+ playAria:(g,n)=>`${g}: play ${n}`,isleAria:'Your island with six gardens',
+ title:'Grow your island',greetNew:'Hi, I’m Pip! Let’s grow your island together.',greetBack:'Welcome back! Your gardens are ready.',bloom:'Every bit of practice helps a garden bloom.',
+ start:'Start today’s adventure',doneT:'All done for today!',doneX:'Your gardens grow overnight. Come back tomorrow. A grown-up can change play time in Grown-ups.',
+ tapHint:'Tap a garden to play just that game. ',minsLeft:(a,b)=>`About ${a} of ${b} play minutes left today.`,
+ ageT:'How old is our explorer?',ageS:'This picks the right starting level. A grown-up can change it later.',ages:['First sounds and numbers','Words and number facts','Word roots and fractions'],langPick:'Language',
+ stop:'Stop for today',stepAria:(a,b)=>`Step ${a} of ${b}`,q:(a,b)=>`Question ${a} of ${b}`,story:a=>`Story ${a} of 3`,round:(a,b)=>`Round ${a} of 5 · ${b} glows`,
+ read:'Read aloud',next:'Next',check:'Check',del:'Delete',
+ praise:['You thought it through. Nice work!','Careful looking paid off!','Your practice is showing.','You took your time, and it worked!','Great focus on that one.','Checking your answer is a great strategy.'],
+ comeback:'You kept going after a tricky one. That is how brains grow!',notyet:['Not yet!','Almost!','Good try!'],ansIs:'The answer is',sayNo:'Not yet. The answer is',
+ up:'This was getting easy, so here is a new challenge!',down:'Let’s practise one step back for a bit.',
+ letterQ:w=>`Which letter does <b>${w}</b> start with?`,letterH:(w,L)=>`Say it slowly: "${w}". It starts with "${L}".`,
+ build:'Build the word for this picture',sayBuild:'Build the word',slot:a=>`Letter slot ${a}`,tilesH:'Say each sound: ',
+ rootQ1:(p,ex)=>`In "<b>${ex}</b>", what does <b>${p}</b> mean?`,rootH1:(p,a)=>`${p} means "${a}". Can you think of another word with it?`,
+ rootQ2:(p,ex)=>`The root <b>${p}</b>, as in "${ex}", means…`,rootH2:(p,a)=>`"${p}" means "${a}". Roots help you guess new words.`,
+ rootQ3:(p,ex)=>`"${ex}" What does <b>${p}</b> mean?`,rootH3:'Look for clues in the rest of the sentence.',
+ lineQ:l=>`Where does <b>${l}</b> go on the line?`,lineH:'Find the middle first, then decide which half it is in.',tapLine:'Tap the line',lineAria:(a,b)=>`Number line from ${a} to ${b}. Tap where the number goes.`,
+ dec:n=>'0.'+n,
+ countQ:'How many can you count?',countH:'Touch each one as you count, so you count each only once.',countAria:'Pictures to count',
+ addH1:'Start at the bigger number and count on.',addH2:(m)=>`Make a ten first: ${m} + ${10-m} = 10, then add the rest.`,subH:(y,s)=>`Think: ${y} + ? = ${s}.`,mulH:(x,y)=>`Skip-count by ${x}: ${[1,2,3].map(i=>x*i).join(', ')}… up to ${y} jumps.`,
+ sayOp:s=>s.replace('−','minus').replace('×','times'),
+ feelThey:'How might they feel?',feelYou:'How might you feel?',kindQ:'What is a kind thing to do?',stepQ:'What is the best next step?',kindH:'Kind choices help people feel safe and cared for.',
+ watch:'Watch carefully…',sayWatch:'Watch carefully',turn:'Your turn! Tap them in the same order.',sayTurn:'Your turn',nextHas:a=>`Next one has ${a} glows.`,
+ pzNo:'<b>Not yet!</b> Watch the order once more. Tip: say the shapes out loud as they glow.',sayPzNo:'Not yet. Watch once more. Tip: say the shapes out loud.',
+ shapes:['circle','square','triangle','star','heart','diamond','moon','house','hexagon'],
+ ideaSub:'Every idea counts, even silly ones!',
+ ask4:o=>`Tell a grown-up all the things you could do with ${o[2]}. Tap the star for each idea!`,ask7:o=>`How many different uses can you think of for ${o[1]}?`,ask10:o=>`How many ways could ${o[0]} help a person or an animal? Write each idea.`,
+ think:'Thinking time: 2 minutes. No rush, take your time.',plus:'+1 idea',ph:'Type an idea',yourIdea:'Your idea',add:'Add',fin:'I’m done',timeUp:'Thinking time is up. Wonderful thinking! Add more if you like.',
+ cheers:['Great idea!','Another one!','So creative!','Keep going!'],found:n=>`You found ${n} ideas! Which one is the most surprising?`,inventor:'Choosing your best idea is what inventors do. Lots of ideas, then pick and improve!',
+ nIdeas:n=>`${n} ${n===1?'idea':'ideas'}!`,moreIdeas:'The more ideas you try, the more creative your brain gets.',
+ calmSub:'Three slow balloon breaths',comfy:'Sit comfy. Watch the balloon.',bIn:'Breathe in… balloon grows',sayIn:'Breathe in',bOut:'Breathe out… balloon shrinks',sayOut:'And out',bN:(a,b)=>`Breath ${a} of ${b}`,
+ calm10:'Notice how your body feels now. Calm brains learn best.',calmDone:'You did it! Your body feels calm.',
+ warm:'Warm-up review',grows:g=>`${g} is growing!`,thanks:'Thanks for practising. Your island is waiting.',back:'Back to my island',
+ teach:{word:'Show a grown-up how you build or sound out a word.',number:'Draw a line from 0 to 10 and ask a grown-up to guess where a number goes. Then check together!',puzzle:'Challenge a grown-up: clap a pattern and see if they can copy it.',heart:'Tell a grown-up about a time you felt proud, and what helped.',idea:'Tell a grown-up your most surprising idea from today.',calm:'Teach a grown-up your balloon breathing.',story:'Tell a grown-up what happened in today\u2019s story.',rhyme:'Play a rhyme game with a grown-up: say a word and find words that rhyme.',switch:'Sort real things at home with a grown-up: first by colour, then by shape.'},
+ seeYou:'See you next time',rest:'Time for a rest!',great:'Great adventure today!',
+ grew:(s,d)=>`You grew <b>${s}</b> ${s===1?'seed':'seeds'}${d?` in ${d} ${d===1?'game':'games'}`:''}. Your practice helps your gardens and your brain grow.`,
+ teachT:'Teach a grown-up:',tomorrow:'Your gardens will be here tomorrow. Nothing is lost by stopping.',seeIsle:'See my island',
+ gateT:'Grown-ups only',gateQ:(a,b)=>`To continue, what is ${a} + ${b}?`,open:'Open',ansAria:'Answer',gateNo:'That is not quite right. Try again.',
+ pT:'Grown-ups area',pPriv:'EDUK keeps all progress in this browser only. No account, ads, purchases or tracking.',pAge:'Explorer age',pAgeS:'Changing age resets difficulty levels, not seeds or gardens.',
+ pLang:'Language',pLangS:'Each language keeps its own word and story progress. Number progress is shared.',
+ pTime:'Daily play time',min:'min',pToday:m=>`Played today: ${m} min. Pediatric guidance suggests no more than 1 hour of screens a day for ages 2–5, ideally shared.`,
+ pVoice:'Read prompts aloud',on:'On',off:'Off',pProg:'Progress',pStats:(a,b)=>`${a} adventures finished · ${b} seeds`,
+ th:['Garden','Difficulty now','Items practised','Mastered','Due for review'],lvl:a=>`Level ${a} of 3`,seq:(a,b)=>`Sequence of ${a} (best ${b})`,ideaSeeds:a=>`${a} idea seeds`,breaks:a=>`${a} breathing breaks`,
+ pMast:'Mastered means answered correctly on 3 or more spaced reviews.',pFav:'Favourite ideas',pHow:'How EDUK teaches',
+ how:['<b>Retrieval practice:</b> children produce answers instead of watching.','<b>Spaced review:</b> items return after 1, 3, 7, 14 and 30 days.','<b>Adaptive difficulty:</b> each skill steps up or down to keep success near 80–85%.','<b>Interleaving:</b> each adventure mixes skills.','<b>Effort and strategy praise:</b> never "you’re so smart"; mistakes get the answer and a tip.','<b>Short sessions:</b> a daily limit you set, with a calm ending.','<b>Play together:</b> every adventure ends with something to teach a grown-up.'],
+ pReset:'Reset',resetB:'Reset all progress',sure:'Are you sure?',yes:'Yes, reset',loading:'Loading EDUK island…',
+ whoT:'Who is playing?',newP:'New player',nameL:'First name or nickname (stays on this device)',pickBuddy:'Pick a colour for Pip',cont:'Continue',switchP:'Switch player',hi:n=>`Hi, ${n}!`,
+ players:'Players',addP:'Add player',remove:'Remove',rmSure:n=>`Remove ${n} and all their progress?`,
+ sound:'Sounds',pWeek:'Last 7 days (minutes played)',
+ rew:{boat:'a sailboat',lighthouse:'a lighthouse',rainbow:'a rainbow',balloon:'a hot-air balloon',whale:'a friendly whale'},unlockT:n=>`New on your island: ${n}!`,nextSur:k=>`Next island surprise at ${k} seeds.`,allSur:'You found every island surprise!',
+ rhymeQ:w=>`Which one rhymes with <b>${w}</b>?`,rhymeH:(w,r)=>`${w} and ${r} end with the same sound.`,
+ storyRead:'Read the story, then answer the questions.',storyQ:(a,b)=>`Question ${a} of ${b}`,
+ swC:'Colour game: match the COLOUR',swS:'Shape game: match the SHAPE',sw3:'Thick border? Match the SHAPE. No border? Match the COLOUR.',swNew:'New rule!',go:'Go!',
+ swYes:['Yes!','Right!','Great switching!'],swHC:'In the colour game, the colour decides.',swHS:'In the shape game, the shape decides.',
+ swEnd:(c,n)=>`You sorted ${c} of ${n} cards correctly.`,swTip:'Switching rules trains your brain to stay flexible.',swSub:(a,b)=>`Card ${a} of ${b}`,
+ swNames:['red circle','blue star','red star','blue circle']
+},
+de:{
+ grown:'Erwachsene',langBtn:'English',seedsT:'Deine gesammelten Samen',home:'EDUK Startseite',
+ g:{word:['Wörtergarten','Lautfänger'],number:['Zahlengarten','Zahlenweg'],puzzle:['Rätselgarten','Leuchtfolge'],heart:['Herzgarten','Gefühlsdetektiv'],idea:['Ideengarten','Ideenfeuerwerk'],calm:['Ruhegarten','Ballonatmung'],story:['Wörtergarten','Geschichtenleser'],rhyme:['Wörtergarten','Reimzeit'],switch:['Rätselgarten','Regelwechsel']},
+ playAria:(g,n)=>`${g}: ${n} spielen`,isleAria:'Deine Insel mit sechs Gärten',
+ title:'Lass deine Insel wachsen',greetNew:'Hallo, ich bin Pip! Lass uns zusammen deine Insel wachsen lassen.',greetBack:'Schön, dass du wieder da bist! Deine Gärten warten schon.',bloom:'Jedes Üben lässt einen Garten blühen.',
+ start:'Heutiges Abenteuer starten',doneT:'Für heute geschafft!',doneX:'Deine Gärten wachsen über Nacht. Komm morgen wieder. Ein Erwachsener kann die Spielzeit unter „Erwachsene“ ändern.',
+ tapHint:'Tippe auf einen Garten, um nur dieses Spiel zu spielen. ',minsLeft:(a,b)=>`Heute noch etwa ${a} von ${b} Spielminuten übrig.`,
+ ageT:'Wie alt ist unser Kind?',ageS:'Damit wählen wir das passende Startniveau. Ein Erwachsener kann es später ändern.',ages:['Erste Laute und Zahlen','Wörter und Rechnen','Wortbausteine und Brüche'],langPick:'Sprache',
+ stop:'Für heute aufhören',stepAria:(a,b)=>`Schritt ${a} von ${b}`,q:(a,b)=>`Frage ${a} von ${b}`,story:a=>`Geschichte ${a} von 3`,round:(a,b)=>`Runde ${a} von 5 · ${b}-mal leuchten`,
+ read:'Vorlesen',next:'Weiter',check:'Prüfen',del:'Löschen',
+ praise:['Du hast gut nachgedacht. Prima!','Genaues Hinschauen hat sich gelohnt!','Man merkt, dass du geübt hast.','Du hast dir Zeit gelassen, und es hat geklappt!','Toll konzentriert!','Die Antwort zu prüfen ist eine super Strategie.'],
+ comeback:'Du hast nach einer schweren Aufgabe weitergemacht. So wächst dein Gehirn!',notyet:['Noch nicht!','Fast!','Guter Versuch!'],ansIs:'Die Antwort ist',sayNo:'Noch nicht. Die Antwort ist',
+ up:'Das wurde leicht, also kommt jetzt eine neue Herausforderung!',down:'Wir üben kurz eine Stufe leichter.',
+ letterQ:w=>`Mit welchem Buchstaben beginnt <b>${w}</b>?`,letterH:(w,L)=>`Sprich langsam: „${w}“. Es beginnt mit „${L}“.`,
+ build:'Baue das Wort zu diesem Bild',sayBuild:'Baue das Wort',slot:a=>`Buchstabenfeld ${a}`,tilesH:'Sprich jeden Laut: ',
+ rootQ1:(p,ex)=>`Was bedeutet <b>${p}</b> in „<b>${ex}</b>“?`,rootH1:(p,a)=>`${p} bedeutet „${a}“. Fällt dir noch ein Wort damit ein?`,
+ rootQ2:(p,ex)=>`Der Wortbaustein <b>${p}</b> wie in „${ex}“ bedeutet …`,rootH2:(p,a)=>`„${p}“ bedeutet „${a}“. Wortbausteine helfen, neue Wörter zu verstehen.`,
+ rootQ3:(p,ex)=>`„${ex}“ Was bedeutet <b>${p}</b>?`,rootH3:'Such nach Hinweisen im Rest des Satzes.',
+ lineQ:l=>`Wo gehört <b>${l}</b> auf den Zahlenstrahl?`,lineH:'Finde zuerst die Mitte, dann entscheide, in welcher Hälfte die Zahl liegt.',tapLine:'Tippe auf den Zahlenstrahl',lineAria:(a,b)=>`Zahlenstrahl von ${a} bis ${b}. Tippe, wo die Zahl hingehört.`,
+ dec:n=>'0,'+n,
+ countQ:'Wie viele kannst du zählen?',countH:'Tippe beim Zählen jedes Bild an, damit du keins doppelt zählst.',countAria:'Bilder zum Zählen',
+ addH1:'Fang bei der größeren Zahl an und zähle weiter.',addH2:(m)=>`Mach zuerst die Zehn voll: ${m} + ${10-m} = 10, dann rechne den Rest dazu.`,subH:(y,s)=>`Denk: ${y} + ? = ${s}.`,mulH:(x,y)=>`Zähle in ${x}er-Schritten: ${[1,2,3].map(i=>x*i).join(', ')} … bis zum ${y}. Schritt.`,
+ sayOp:s=>s.replace('−','minus').replace('×','mal'),
+ feelThey:'Welches Gefühl passt?',feelYou:'Wie würdest du dich fühlen?',kindQ:'Was wäre eine freundliche Reaktion?',stepQ:'Was ist der beste nächste Schritt?',kindH:'Freundliche Reaktionen helfen anderen, sich sicher und gemocht zu fühlen.',
+ watch:'Schau genau hin …',sayWatch:'Schau genau hin',turn:'Du bist dran! Tippe sie in derselben Reihenfolge an.',sayTurn:'Du bist dran',nextHas:a=>`Als Nächstes leuchtet es ${a}-mal.`,
+ pzNo:'<b>Noch nicht!</b> Schau dir die Reihenfolge noch einmal an. Tipp: Sag die Formen laut, wenn sie leuchten.',sayPzNo:'Noch nicht. Schau noch einmal hin. Tipp: Sag die Formen laut.',
+ shapes:['Kreis','Quadrat','Dreieck','Stern','Herz','Raute','Mond','Haus','Sechseck'],
+ ideaSub:'Jede Idee zählt, auch verrückte!',
+ ask4:o=>`Erzähl einem Erwachsenen, was man alles mit ${o[2]} machen kann. Tippe für jede Idee auf den Knopf!`,ask7:o=>`Wofür könnte man ${o[1]} noch alles benutzen?`,ask10:o=>`Wie könnte ${o[0]} einem Menschen oder Tier helfen? Schreib jede Idee auf.`,
+ think:'Denkzeit: 2 Minuten. Kein Stress, lass dir Zeit.',plus:'+1 Idee',ph:'Schreib eine Idee',yourIdea:'Deine Idee',add:'Dazu',fin:'Fertig',timeUp:'Die Denkzeit ist um. Toll nachgedacht! Du kannst gern noch mehr aufschreiben.',
+ cheers:['Tolle Idee!','Noch eine!','So kreativ!','Weiter so!'],found:n=>`Du hast ${n} Ideen gefunden! Welche ist die überraschendste?`,inventor:'Die beste Idee auswählen machen Erfinder auch so: viele Ideen sammeln, dann auswählen und verbessern!',
+ nIdeas:n=>`${n} ${n===1?'Idee':'Ideen'}!`,moreIdeas:'Je mehr Ideen du ausprobierst, desto kreativer wird dein Gehirn.',
+ calmSub:'Drei langsame Ballon-Atemzüge',comfy:'Setz dich bequem hin. Schau auf den Ballon.',bIn:'Einatmen … der Ballon wird größer',sayIn:'Einatmen',bOut:'Ausatmen … der Ballon wird kleiner',sayOut:'Und ausatmen',bN:(a,b)=>`Atemzug ${a} von ${b}`,
+ calm10:'Spür mal, wie sich dein Körper jetzt anfühlt. Ein ruhiges Gehirn lernt am besten.',calmDone:'Geschafft! Dein Körper fühlt sich ruhig an.',
+ warm:'Aufwärm-Wiederholung',grows:g=>`Der ${g} wächst!`,thanks:'Danke fürs Üben. Deine Insel wartet auf dich.',back:'Zurück zu meiner Insel',
+ teach:{word:'Zeig einem Erwachsenen, wie du ein Wort baust oder lautierst.',number:'Mal einen Strich von 0 bis 10 und lass einen Erwachsenen raten, wo eine Zahl hingehört. Dann prüft ihr zusammen!',puzzle:'Fordere einen Erwachsenen heraus: Klatsche ein Muster und schau, ob er es nachmachen kann.',heart:'Erzähl einem Erwachsenen von einem Moment, in dem du stolz warst, und was dir geholfen hat.',idea:'Erzähl einem Erwachsenen deine überraschendste Idee von heute.',calm:'Bring einem Erwachsenen deine Ballonatmung bei.',story:'Erzähl einem Erwachsenen, was in der Geschichte von heute passiert ist.',rhyme:'Spiel mit einem Erwachsenen Reimwörter: Sag ein Wort und findet Reime.',switch:'Sortiert zu Hause echte Dinge: erst nach Farbe, dann nach Form.'},
+ seeYou:'Bis zum nächsten Mal',rest:'Zeit für eine Pause!',great:'Tolles Abenteuer heute!',
+ grew:(s,d)=>`Du hast <b>${s}</b> Samen gesammelt${d?` in ${d} ${d===1?'Spiel':'Spielen'}`:''}. Dein Üben lässt deine Gärten und dein Gehirn wachsen.`,
+ teachT:'Bring es einem Erwachsenen bei:',tomorrow:'Deine Gärten sind morgen noch da. Durch Aufhören geht nichts verloren.',seeIsle:'Zu meiner Insel',
+ gateT:'Nur für Erwachsene',gateQ:(a,b)=>`Zum Fortfahren: Was ist ${a} + ${b}?`,open:'Öffnen',ansAria:'Antwort',gateNo:'Das stimmt nicht ganz. Versuch es noch einmal.',
+ pT:'Bereich für Erwachsene',pPriv:'EDUK speichert alle Fortschritte nur in diesem Browser. Kein Konto, keine Werbung, keine Käufe, kein Tracking.',pAge:'Alter des Kindes',pAgeS:'Eine Altersänderung setzt die Schwierigkeitsstufen zurück, nicht die Samen oder Gärten.',
+ pLang:'Sprache',pLangS:'Jede Sprache hat eigenen Fortschritt bei Wörtern und Geschichten. Der Fortschritt bei Zahlen ist gemeinsam.',
+ pTime:'Tägliche Spielzeit',min:'Min.',pToday:m=>`Heute gespielt: ${m} Min. Kinderärzte empfehlen für 2- bis 5-Jährige höchstens 1 Stunde Bildschirmzeit am Tag, am besten gemeinsam.`,
+ pVoice:'Aufgaben vorlesen',on:'An',off:'Aus',pProg:'Fortschritt',pStats:(a,b)=>`${a} Abenteuer abgeschlossen · ${b} Samen`,
+ th:['Garten','Aktuelle Stufe','Geübte Aufgaben','Sicher gekonnt','Zur Wiederholung fällig'],lvl:a=>`Stufe ${a} von 3`,seq:(a,b)=>`Folge mit ${a} (Bestwert ${b})`,ideaSeeds:a=>`${a} Ideen-Samen`,breaks:a=>`${a} Atempausen`,
+ pMast:'Sicher gekonnt heißt: bei 3 oder mehr verteilten Wiederholungen richtig beantwortet.',pFav:'Lieblingsideen',pHow:'So lernt man mit EDUK',
+ how:['<b>Abrufen üben:</b> Kinder geben selbst Antworten, statt nur zuzuschauen.','<b>Verteilte Wiederholung:</b> Aufgaben kommen nach 1, 3, 7, 14 und 30 Tagen wieder.','<b>Anpassbare Schwierigkeit:</b> Jede Fähigkeit wird leichter oder schwerer, damit etwa 80–85 % gelingen.','<b>Gemischtes Üben:</b> Jedes Abenteuer mischt verschiedene Fähigkeiten.','<b>Lob für Anstrengung und Strategie:</b> nie „du bist so schlau“; bei Fehlern gibt es die Lösung und einen Tipp.','<b>Kurze Einheiten:</b> ein tägliches Limit, das Sie festlegen, mit einem ruhigen Abschluss.','<b>Gemeinsam spielen:</b> Jedes Abenteuer endet mit etwas, das das Kind einem Erwachsenen beibringt.'],
+ pReset:'Zurücksetzen',resetB:'Gesamten Fortschritt zurücksetzen',sure:'Sind Sie sicher?',yes:'Ja, zurücksetzen',loading:'EDUK-Insel wird geladen …',
+ whoT:'Wer spielt?',newP:'Neues Kind',nameL:'Vorname oder Spitzname (bleibt auf diesem Gerät)',pickBuddy:'Wähle eine Farbe für Pip',cont:'Weiter',switchP:'Kind wechseln',hi:n=>`Hallo, ${n}!`,
+ players:'Kinder',addP:'Kind hinzufügen',remove:'Entfernen',rmSure:n=>`${n} und den ganzen Fortschritt entfernen?`,
+ sound:'Töne',pWeek:'Letzte 7 Tage (gespielte Minuten)',
+ rew:{boat:'ein Segelboot',lighthouse:'ein Leuchtturm',rainbow:'ein Regenbogen',balloon:'ein Heißluftballon',whale:'ein freundlicher Wal'},unlockT:n=>`Neu auf deiner Insel: ${n}!`,nextSur:k=>`Nächste Insel-Überraschung bei ${k} Samen.`,allSur:'Du hast alle Insel-Überraschungen gefunden!',
+ rhymeQ:w=>`Was reimt sich auf <b>${w}</b>?`,rhymeH:(w,r)=>`${w} und ${r} klingen am Ende gleich.`,
+ storyRead:'Lies die Geschichte und beantworte dann die Fragen.',storyQ:(a,b)=>`Frage ${a} von ${b}`,
+ swC:'Farbenspiel: Sortiere nach FARBE',swS:'Formenspiel: Sortiere nach FORM',sw3:'Dicker Rand? Nach FORM sortieren. Kein Rand? Nach FARBE sortieren.',swNew:'Neue Regel!',go:'Los!',
+ swYes:['Ja!','Richtig!','Super umgeschaltet!'],swHC:'Im Farbenspiel entscheidet die Farbe.',swHS:'Im Formenspiel entscheidet die Form.',
+ swEnd:(c,n)=>`Du hast ${c} von ${n} Karten richtig sortiert.`,swTip:'Regeln wechseln trainiert dein Gehirn, flexibel zu bleiben.',swSub:(a,b)=>`Karte ${a} von ${b}`,
+ swNames:['roter Kreis','blauer Stern','roter Stern','blauer Kreis']
+}};
+const T=()=>STR[S.lang];
+const GN=k=>T().g[k][0],GG=k=>T().g[k][1];
+
+/* ---------- content in both languages ---------- */
+const FN={en:{happy:'happy',sad:'sad',angry:'angry',scared:'scared',surprised:'surprised',worried:'worried',embarrassed:'embarrassed',frustrated:'frustrated',proud:'proud',lonely:'lonely',disappointed:'disappointed',hurt:'hurt',guilty:'guilty',nervous:'nervous',stressed:'stressed','happy and jealous':'happy and jealous'},
+de:{happy:'fröhlich',sad:'traurig',angry:'wütend',scared:'ängstlich',surprised:'überrascht',worried:'besorgt',embarrassed:'verlegen',frustrated:'frustriert',proud:'stolz',lonely:'einsam',disappointed:'enttäuscht',hurt:'gekränkt',guilty:'schuldig',nervous:'nervös',stressed:'gestresst','happy and jealous':'froh und neidisch'}};
+const FE={happy:'😊',sad:'😢',angry:'😠',scared:'😨',surprised:'😮',worried:'😟',embarrassed:'😳',frustrated:'😤',proud:'😁',lonely:'😔',disappointed:'😞',hurt:'🥺',guilty:'😣',nervous:'😬',stressed:'😫','happy and jealous':'😊😒'};
+const C={
+en:{
+ W4:[['bee','🐝'],['cat','🐱'],['dog','🐶'],['fish','🐟'],['sun','☀️'],['moon','🌙'],['apple','🍎'],['egg','🥚'],['hat','🎩'],['kite','🪁'],['lion','🦁'],['nose','👃'],['pig','🐷'],['rain','🌧️'],['tree','🌳'],['van','🚐'],['web','🕸️'],['zebra','🦓'],['goat','🐐'],['ball','⚽'],['juice','🧃'],['owl','🦉'],['duck','🦆'],['milk','🥛']],
+ SIM:{b:'dp',d:'bp',p:'bq',m:'nw',n:'mh',f:'tv',s:'zx',c:'os',k:'hx',t:'fl',v:'fw',w:'vm',g:'jq',a:'eo',e:'ai',h:'nk',l:'ti',r:'nw',z:'sx'},
+ pool4:'abdefghlmnprstvwz',pool7:'abcdefghilmnoprstu',
+ W7:[[1,'cat','🐱'],[1,'dog','🐶'],[1,'sun','☀️'],[1,'hat','🎩'],[1,'bus','🚌'],[1,'cup','☕'],[1,'pig','🐷'],[1,'bed','🛏️'],[1,'fox','🦊'],[1,'map','🗺️'],[2,'fish','🐟'],[2,'frog','🐸'],[2,'ship','🚢'],[2,'duck','🦆'],[2,'cake','🎂'],[2,'tree','🌳'],[2,'star','⭐'],[2,'moon','🌙'],[2,'milk','🥛'],[2,'bell','🔔'],[3,'snake','🐍'],[3,'train','🚆'],[3,'chair','🪑'],[3,'house','🏠'],[3,'plant','🪴'],[3,'bread','🍞'],[3,'cloud','☁️'],[3,'horse','🐴'],[3,'sheep','🐑'],[3,'clock','🕰️']],
+ W10:[[1,'un-','unhappy','not','again','before','very'],[1,'re-','rebuild','again','not','after','under'],[1,'pre-','preview','before','after','again','without'],[1,'mis-','misspell','wrongly','again','before','small'],[1,'dis-','disagree','the opposite of','again','before','very much'],[1,'-less','fearless','without','full of','again','before'],[1,'-ful','hopeful','full of','without','not','again'],[1,'sub-','submarine','under','over','across','again'],
+  [2,'bio','biology','life','water','sound','far'],[2,'graph','autograph','write','carry','build','see'],[2,'tele','telescope','far','small','life','write'],[2,'port','transport','carry','break','far','see'],[2,'aqua','aquarium','water','air','light','earth'],[2,'phon','headphones','sound','light','water','life'],[2,'micro','microscope','small','large','far','fast'],[2,'struct','construct','build','carry','write','break'],
+  [3,'fragile','The vase is fragile, so carry it gently.','easily broken','very heavy','very old','brightly coloured'],[3,'reluctant','Sam was reluctant to jump into the cold lake.','not wanting to','very excited to','quick to','able to'],[3,'abundant','Apples were abundant, so everyone took three.','more than enough','very rare','rotten','expensive'],[3,'cautious','Be cautious crossing the icy path.','careful to avoid danger','fast and loud','sleepy','angry'],[3,'generous','She was generous and shared her snack with everyone.','happy to give','shy','bossy','forgetful'],[3,'ancient','The ancient castle is 900 years old.','very old','brand new','tiny','hidden'],[3,'vivid','The painting had vivid colours that seemed to glow.','bright and clear','dull and faded','wet','invisible'],[3,'brief','The meeting was brief, only two minutes.','short in time','very long','boring','loud']],
+ OBJ:['a cardboard box','a spoon','a sock','a bucket','a paper clip','a blanket','an empty bottle','an umbrella','a pencil','a paper cup'].map(x=>[x,x,x]),
+ H:{
+ '4-6':[['1','Mia’s ice cream fell on the ground.','sad','Say "Oh no!" and ask if she is okay','Laugh at her','Eat your ice cream and walk away','Sad faces often have eyes looking down and a mouth turned down.'],['2','Leo got a puppy for his birthday!','happy','Say "Wow, that is great!"','Say "Puppies are boring"','Take the puppy away','Big smiles and jumping often mean happy.'],['3','Someone knocked down Ava’s tower on purpose.','angry','Help her build it again','Knock it down more','Tell her to stop being upset','When something unfair happens, we can feel angry.'],['4','Sam hears a loud thunder boom at night.','scared','Hold his hand and say "It is just a noise"','Make scary noises','Turn off all the lights','Loud surprises at night can make us feel scared.'],['5','Ben wants to play, but nobody asks him to join.','sad','Ask Ben to play with you','Pretend not to see him','Say "Go away"','Being left out can make someone feel sad.'],['6','Nora’s friend took her crayon without asking.','angry','Help Nora say "Please ask first"','Grab it back and push','Break the crayon','It is okay to feel angry. We can use words to say so.'],['7','Zoe opens a box and a toy jumps out!','surprised','Laugh together and say "Wow!"','Shout at her','Hide the box forever','Wide eyes and an open mouth can mean surprised.'],['8','Max is starting at a new school today.','worried','Say hi and show him where things are','Ignore him','Tell him school is scary','New places can make us feel worried. A friend helps!'],['9','Ivy shares her snack with Leo when he forgets his.','happy','Say "Thank you, Ivy!"','Take all of it','Say "Yuck"','Sharing can make both people feel happy.'],['10','Tom\u2019s balloon floats away into the sky.','sad','Give him a hug and say "I\u2019m sorry"','Clap and cheer','Pop another balloon','Losing something we like can make us sad.']],
+ '7-9':[['1','Ella forgot the words to her song on stage while everyone watched.','embarrassed','Tell her it takes courage to perform','Laugh and copy her mistake','Tell everyone about it later','Embarrassed is when we feel others noticed a mistake.'],['2','Jay keeps trying, but the last puzzle piece will not fit.','frustrated','Take a breath, take a break, then try again','Throw the puzzle on the floor','Say "I am bad at everything"','Frustrated is when something keeps not working.'],['3','Priya’s best friend is moving to another city.','sad','Make a card and plan to keep in touch','Say it does not matter','Change the subject','Losing time with someone we love makes us sad.'],['4','Omar was not picked for the team, but his friend was.','disappointed','Say "Sorry, want to practise together?"','Brag about being picked','Say "You were too slow anyway"','Disappointed is when something we hoped for did not happen.'],['5','Lily has a spelling test tomorrow and does not feel ready.','worried','Make a plan: practise 10 minutes tonight and ask for help','Hide the spelling list','Stay up all night','Worry is about something that might happen. A plan helps.'],['6','Kai’s little brother broke Kai’s model plane by accident.','angry','Take a breath, say how he feels, and fix it together','Break his brother’s toy','Yell and stop talking to him','We can feel angry even when it was an accident.'],['7','Rosa rode her bike without training wheels for the first time!','proud','Cheer and ask how she learned','Say "That is easy"','Ignore it','Proud is the good feeling after working hard at something.'],['8','A new kid sits alone at lunch, looking at the floor.','lonely','Invite them to sit with your group','Point and whisper','Take their seat','Sitting alone and looking down can be a sign of feeling lonely.'],['9','Noah finally finished the hardest level after many tries.','proud','Say "You kept trying. Well done!"','Say "That level is easy"','Turn the game off','Proud comes after we work hard for something.'],['10','Ana hears a strange noise in the dark garage.','scared','Turn on the light and check together with an adult','Hide and say nothing','Laugh at her','Feeling scared is normal. Checking with an adult helps.']],
+ '10-12':[['1','Your friend did not reply all day, then posted photos with other friends.','hurt','Wait, then kindly ask how their day was before deciding what it meant','Post something mean about them','Ignore them forever','Feeling hurt is normal. Checking the facts before reacting avoids misunderstandings.'],['2','Two friends are arguing, and both want you on their side.','stressed','Listen to both and suggest they talk it out','Pick the more popular friend','Repeat what each one said about the other','Being stuck in the middle is stressful. You do not have to pick a side.'],['3','You worked hard on a project but got a lower grade than you expected.','disappointed','Ask the teacher what to improve and plan for next time','Decide you are just not good at school','Blame your teammates','Disappointment can turn into a plan. Effort plus good strategies grows skill.'],['4','A classmate keeps getting teased about their accent.','hurt','Stand with them and tell a trusted adult','Laugh so you fit in','Stay quiet and walk away','Being teased hurts. Bystanders who step in make a big difference.'],['5','You said something that upset your friend, even though you did not mean to.','guilty','Apologise sincerely and ask how to make it right','Pretend it did not happen','Say "You are too sensitive"','Guilt shows we care. A real apology names what happened.'],['6','You are about to give a speech to the whole school.','nervous','Breathe slowly and remember that you practised','Tell yourself you will fail','Run out of the room','Nervous energy is normal. Slow breaths calm your body.'],['7','Your team lost the final, and a teammate blames you.','angry','Wait until you are calm, then talk about what the team can learn','Shout back at them','Quit the team right away','Waiting until you are calm helps you say what you mean.'],['8','Your friend won the award you also really wanted.','happy and jealous','Congratulate them honestly. It is okay to feel both','Say the award is silly','Avoid them for a week','We can feel two feelings at once. Naming both helps.'],['9','You are left out of a group chat that all your friends are in.','lonely','Talk to one friend directly about how you feel','Start a rumour about them','Pretend you do not care and stay silent forever','Feeling left out hurts. Talking directly often fixes misunderstandings.'],['10','You forgot your homework, and the teacher asks for it.','embarrassed','Be honest, apologise, and say when you will bring it','Make up a story','Blame a classmate','Honesty builds trust, even when it feels uncomfortable.']]}
+},
+de:{
+ W4:[['Biene','🐝'],['Katze','🐱'],['Hund','🐶'],['Fisch','🐟'],['Sonne','☀️'],['Mond','🌙'],['Apfel','🍎'],['Ei','🥚'],['Hut','🎩'],['Drachen','🪁'],['Löwe','🦁'],['Nase','👃'],['Regen','🌧️'],['Tomate','🍅'],['Wal','🐋'],['Zebra','🦓'],['Ball','⚽'],['Igel','🦔'],['Elefant','🐘'],['Auto','🚗'],['Maus','🐭'],['Pilz','🍄'],['Ente','🦆'],['Kuh','🐄'],['Ring','💍'],['Gabel','🍴']],
+ SIM:{B:'DP',D:'BT',P:'BR',M:'NW',N:'MH',F:'TE',S:'ZC',K:'GH',T:'FL',W:'VM',A:'EO',E:'AF',H:'NK',L:'IT',R:'PB',Z:'SN',I:'LT',G:'KC',O:'QU'},
+ pool4:'ABDEFGHIKLMNOPRSTWZ',pool7:'ABDEFGHIKLMNOPRSTU',
+ W7:[[1,'HUT','🎩'],[1,'BUS','🚌'],[1,'EIS','🍦'],[1,'OMA','👵'],[1,'OPA','👴'],[1,'ZUG','🚆'],[1,'ARM','💪'],[1,'OHR','👂'],[1,'TOR','🥅'],[1,'KUH','🐄'],[2,'MAUS','🐭'],[2,'HAUS','🏠'],[2,'BAUM','🌳'],[2,'BALL','⚽'],[2,'MOND','🌙'],[2,'HUND','🐶'],[2,'BUCH','📖'],[2,'NASE','👃'],[2,'ROSE','🌹'],[2,'IGEL','🦔'],[3,'SONNE','☀️'],[3,'APFEL','🍎'],[3,'KATZE','🐱'],[3,'BLUME','🌸'],[3,'SCHAF','🐑'],[3,'STERN','⭐'],[3,'WOLKE','☁️'],[3,'PFERD','🐴'],[3,'BIRNE','🍐'],[3,'ZEBRA','🦓']],
+ W10:[[1,'un-','unfreundlich','nicht','wieder','vorher','sehr'],[1,'wieder-','wiederholen','noch einmal','nicht','danach','unter'],[1,'vor-','vorheizen','vorher','danach','nicht','ohne'],[1,'miss-','missverstehen','falsch','wieder','vorher','klein'],[1,'-los','furchtlos','ohne','voll von','wieder','vorher'],[1,'-voll','hoffnungsvoll','voll von','ohne','nicht','wieder'],[1,'-bar','essbar','man kann es tun','man darf es nicht','ohne','sehr'],[1,'ur-','uralt','sehr, ganz ursprünglich','nicht','wieder','danach'],
+  [2,'bio','Biologie','Leben','Wasser','Klang','fern'],[2,'graf','Fotograf','schreiben, zeichnen','tragen','bauen','sehen'],[2,'tele','Telefon','fern','klein','Leben','schreiben'],[2,'port','Transport','tragen','brechen','fern','sehen'],[2,'aqua','Aquarium','Wasser','Luft','Licht','Erde'],[2,'fon','Mikrofon','Klang, Ton','Licht','Wasser','Leben'],[2,'mikro','Mikroskop','klein','groß','fern','schnell'],[2,'struk','Konstruktion','bauen','tragen','schreiben','brechen'],
+  [3,'zerbrechlich','Die Vase ist zerbrechlich, trag sie vorsichtig.','geht leicht kaputt','sehr schwer','sehr alt','bunt'],[3,'zögerlich','Sam ging zögerlich in den kalten See.','langsam und unsicher','sehr begeistert','schnell','laut'],[3,'reichlich','Es gab reichlich Äpfel, jeder nahm drei.','mehr als genug','sehr wenig','verfault','teuer'],[3,'vorsichtig','Sei vorsichtig auf dem vereisten Weg.','achtsam, um Gefahr zu meiden','schnell und laut','müde','wütend'],[3,'großzügig','Sie war großzügig und teilte ihren Snack mit allen.','gibt gern','schüchtern','herrisch','vergesslich'],[3,'prächtig','Der König trug einen prächtigen Mantel aus Gold.','sehr schön und eindrucksvoll','alt und kaputt','winzig','unsichtbar'],[3,'lebhaft','Das Bild hatte lebhafte Farben, die zu leuchten schienen.','kräftig und leuchtend','blass','nass','unsichtbar'],[3,'knapp','Wir haben den Bus gerade noch knapp erreicht.','gerade so','überhaupt nicht','sehr früh','gemütlich']],
+ OBJ:[['ein Karton','einen Karton','einem Karton'],['ein Löffel','einen Löffel','einem Löffel'],['eine Socke','eine Socke','einer Socke'],['ein Eimer','einen Eimer','einem Eimer'],['eine Büroklammer','eine Büroklammer','einer Büroklammer'],['eine Decke','eine Decke','einer Decke'],['eine leere Flasche','eine leere Flasche','einer leeren Flasche'],['ein Regenschirm','einen Regenschirm','einem Regenschirm'],['ein Bleistift','einen Bleistift','einem Bleistift'],['ein Pappbecher','einen Pappbecher','einem Pappbecher']],
+ H:{
+ '4-6':[['1','Mias Eis ist auf den Boden gefallen.','sad','Sag „Oh nein!“ und frag, ob alles okay ist','Lach sie aus','Iss dein Eis und geh weg','Traurige Gesichter schauen oft nach unten, und der Mund zeigt nach unten.'],['2','Leo hat zum Geburtstag einen Welpen bekommen!','happy','Sag „Wow, wie toll!“','Sag „Welpen sind langweilig“','Nimm ihm den Welpen weg','Ein breites Lächeln und Hüpfen bedeuten oft Freude.'],['3','Jemand hat Avas Turm absichtlich umgeworfen.','angry','Hilf ihr, ihn neu zu bauen','Wirf ihn noch mehr um','Sag ihr, sie soll sich nicht aufregen','Wenn etwas unfair ist, können wir wütend werden.'],['4','Sam hört nachts einen lauten Donner.','scared','Halte seine Hand und sag „Das ist nur ein Geräusch“','Mach gruselige Geräusche','Mach alle Lichter aus','Laute Überraschungen in der Nacht können Angst machen.'],['5','Ben möchte mitspielen, aber niemand fragt ihn.','sad','Frag Ben, ob er mit dir spielt','Tu so, als ob du ihn nicht siehst','Sag „Geh weg“','Wer ausgeschlossen wird, fühlt sich oft traurig.'],['6','Noras Freundin hat ihr ohne zu fragen den Buntstift weggenommen.','angry','Hilf Nora zu sagen: „Bitte frag zuerst“','Reiß ihn zurück und schubse','Zerbrich den Stift','Wut ist okay. Wir können sie mit Worten zeigen.'],['7','Zoe öffnet eine Kiste, und ein Spielzeug springt heraus!','surprised','Lacht zusammen und sagt „Wow!“','Schrei sie an','Versteck die Kiste für immer','Große Augen und ein offener Mund können Überraschung zeigen.'],['8','Max ist heute zum ersten Mal in einer neuen Schule.','worried','Sag Hallo und zeig ihm alles','Beachte ihn nicht','Sag ihm, dass Schule gruselig ist','Neue Orte können Sorgen machen. Ein Freund hilft!'],['9','Ivy teilt ihren Snack mit Leo, weil er seinen vergessen hat.','happy','Sag \u201eDanke, Ivy!\u201c','Nimm alles weg','Sag \u201eIgitt\u201c','Teilen kann beide fröhlich machen.'],['10','Toms Luftballon fliegt in den Himmel davon.','sad','Nimm ihn in den Arm und sag \u201eDas tut mir leid\u201c','Klatsche und jubele','Mach noch einen Ballon kaputt','Wenn wir etwas verlieren, das wir mögen, macht uns das traurig.']],
+ '7-9':[['1','Ella hat auf der Bühne den Text ihres Liedes vergessen, und alle haben zugeschaut.','embarrassed','Ihr sagen, dass Auftreten Mut braucht','Lachen und ihren Fehler nachmachen','Es später allen erzählen','Verlegen fühlen wir uns, wenn andere einen Fehler bemerkt haben.'],['2','Jay probiert es immer wieder, aber das letzte Puzzleteil passt nicht.','frustrated','Tief atmen, kurz Pause machen, dann noch mal versuchen','Das Puzzle auf den Boden werfen','Sagen „Ich kann gar nichts“','Frustriert sind wir, wenn etwas immer wieder nicht klappt.'],['3','Priyas beste Freundin zieht in eine andere Stadt.','sad','Eine Karte basteln und planen, in Kontakt zu bleiben','Sagen, dass es egal ist','Das Thema wechseln','Wenn wir weniger Zeit mit lieben Menschen haben, macht uns das traurig.'],['4','Omar wurde nicht ins Team gewählt, aber sein Freund schon.','disappointed','Sagen „Tut mir leid, wollen wir zusammen üben?“','Damit angeben, gewählt worden zu sein','Sagen „Du warst eben zu langsam“','Enttäuscht sind wir, wenn etwas Erhofftes nicht passiert.'],['5','Lily schreibt morgen ein Diktat und fühlt sich nicht bereit.','worried','Einen Plan machen: heute 10 Minuten üben und um Hilfe bitten','Die Wörterliste verstecken','Die ganze Nacht wach bleiben','Sorgen drehen sich um etwas, das passieren könnte. Ein Plan hilft.'],['6','Kais kleiner Bruder hat aus Versehen Kais Modellflugzeug kaputt gemacht.','angry','Tief atmen, sagen, wie er sich fühlt, und es zusammen reparieren','Das Spielzeug des Bruders kaputt machen','Schreien und nicht mehr mit ihm reden','Wir können wütend sein, auch wenn es ein Versehen war.'],['7','Rosa ist zum ersten Mal ohne Stützräder Fahrrad gefahren!','proud','Jubeln und fragen, wie sie es gelernt hat','Sagen „Das ist doch leicht“','Es nicht beachten','Stolz ist das gute Gefühl, wenn man hart für etwas geübt hat.'],['8','Ein neues Kind sitzt beim Mittagessen allein und schaut auf den Boden.','lonely','Es einladen, sich zu euch zu setzen','Mit dem Finger zeigen und tuscheln','Ihm den Platz wegnehmen','Allein sitzen und nach unten schauen kann ein Zeichen für Einsamkeit sein.'],['9','Noah hat nach vielen Versuchen endlich das schwerste Level geschafft.','proud','Sagen \u201eDu hast nicht aufgegeben. Super!\u201c','Sagen \u201eDas Level ist doch leicht\u201c','Das Spiel ausschalten','Stolz kommt, wenn wir uns für etwas angestrengt haben.'],['10','Ana hört in der dunklen Garage ein seltsames Geräusch.','scared','Licht anmachen und mit einem Erwachsenen nachschauen','Sich verstecken und nichts sagen','Sie auslachen','Angst ist normal. Mit einem Erwachsenen nachzuschauen hilft.']],
+ '10-12':[['1','Dein Freund hat den ganzen Tag nicht geantwortet und dann Fotos mit anderen Freunden gepostet.','hurt','Abwarten und freundlich fragen, wie sein Tag war, bevor du etwas vermutest','Etwas Gemeines über ihn posten','Ihn für immer ignorieren','Gekränkt zu sein ist normal. Erst die Fakten zu prüfen verhindert Missverständnisse.'],['2','Zwei Freunde streiten, und beide wollen dich auf ihrer Seite.','stressed','Beiden zuhören und vorschlagen, dass sie miteinander reden','Den beliebteren Freund wählen','Weitererzählen, was jeder über den anderen gesagt hat','Zwischen den Stühlen zu stehen ist stressig. Du musst keine Seite wählen.'],['3','Du hast hart an einem Projekt gearbeitet, aber eine schlechtere Note bekommen als erwartet.','disappointed','Die Lehrkraft fragen, was du verbessern kannst, und einen Plan machen','Beschließen, dass du einfach schlecht in der Schule bist','Deinem Team die Schuld geben','Enttäuschung kann zu einem Plan werden. Anstrengung und gute Strategien lassen Können wachsen.'],['4','Ein Mitschüler wird immer wieder wegen seines Akzents gehänselt.','hurt','Zu ihm halten und einer Vertrauensperson Bescheid sagen','Mitlachen, um dazuzugehören','Still bleiben und weggehen','Hänseleien tun weh. Wer eingreift, macht einen großen Unterschied.'],['5','Du hast etwas gesagt, das deine Freundin verletzt hat, obwohl du es nicht so gemeint hast.','guilty','Dich ehrlich entschuldigen und fragen, wie du es wiedergutmachen kannst','So tun, als wäre nichts passiert','Sagen „Du bist zu empfindlich“','Schuldgefühle zeigen, dass uns etwas wichtig ist. Eine echte Entschuldigung sagt, was passiert ist.'],['6','Gleich hältst du eine Rede vor der ganzen Schule.','nervous','Langsam atmen und dich daran erinnern, dass du geübt hast','Dir sagen, dass du versagen wirst','Aus dem Raum rennen','Nervosität ist normal. Langsames Atmen beruhigt den Körper.'],['7','Dein Team hat das Finale verloren, und ein Mitspieler gibt dir die Schuld.','angry','Warten, bis du ruhig bist, und dann besprechen, was das Team lernen kann','Zurückschreien','Sofort aus dem Team austreten','Wer wartet, bis er ruhig ist, sagt eher, was er wirklich meint.'],['8','Deine Freundin hat den Preis gewonnen, den du auch unbedingt wolltest.','happy and jealous','Ehrlich gratulieren. Beide Gefühle sind okay','Sagen, dass der Preis albern ist','Ihr eine Woche aus dem Weg gehen','Wir können zwei Gefühle gleichzeitig haben. Beide zu benennen hilft.'],['9','Du bist nicht in einem Gruppenchat, in dem alle deine Freunde sind.','lonely','Mit einer Freundin direkt darüber reden, wie du dich fühlst','Ein Gerücht über sie verbreiten','So tun, als wäre es dir egal, und für immer schweigen','Ausgeschlossen zu sein tut weh. Direkt reden klärt oft Missverständnisse.'],['10','Du hast deine Hausaufgaben vergessen, und die Lehrkraft fragt danach.','embarrassed','Ehrlich sein, dich entschuldigen und sagen, wann du sie bringst','Eine Geschichte erfinden','Einem Mitschüler die Schuld geben','Ehrlichkeit schafft Vertrauen, auch wenn es unangenehm ist.']]}
+}};
+const RHY={
+en:[['cat','🐱','hat','🎩','dog','🐶','sun','☀️'],['bee','🐝','tree','🌳','cup','☕','fish','🐟'],['moon','🌙','spoon','🥄','ball','⚽','car','🚗'],['frog','🐸','log','🪵','cake','🎂','star','⭐'],['goat','🐐','boat','⛵','apple','🍎','bird','🐦'],['snake','🐍','cake','🎂','sock','🧦','hat','🎩'],['bear','🐻','chair','🪑','fish','🐟','dog','🐶'],['mouse','🐭','house','🏠','tree','🌳','car','🚗'],['star','⭐','car','🚗','bee','🐝','moon','🌙'],['fox','🦊','box','📦','cat','🐱','sun','☀️'],['king','🤴','ring','💍','cup','☕','bus','🚌'],['bed','🛏️','red','🟥','ball','⚽','fish','🐟']],
+de:[['Maus','🐭','Haus','🏠','Ball','⚽','Hut','🎩'],['Hose','👖','Rose','🌹','Fisch','🐟','Mond','🌙'],['Katze','🐱','Tatze','🐾','Hund','🐶','Sonne','☀️'],['Hase','🐰','Nase','👃','Ball','⚽','Baum','🌳'],['Bein','🦵','Stein','🪨','Auto','🚗','Ei','🥚'],['Kuh','🐄','Schuh','👟','Hut','🎩','Fisch','🐟'],['Sonne','☀️','Tonne','🛢️','Mond','🌙','Apfel','🍎'],['Hund','🐶','Mund','👄','Katze','🐱','Baum','🌳'],['Fliege','🪰','Ziege','🐐','Hund','🐶','Ball','⚽'],['Wal','🐋','Schal','🧣','Ei','🥚','Haus','🏠'],['Tasche','👜','Flasche','🍾','Baum','🌳','Hut','🎩'],['Kran','🏗️','Zahn','🦷','Ball','⚽','Mond','🌙']]};
+const STORY={
+en:{'7-9':[
+['1','The lost kite','Lina’s red kite flew over the fence into Mr. Park’s garden. She felt nervous about asking for it back. She knocked on his door and asked politely. Mr. Park smiled and helped her get it with a ladder. Then he asked if he could watch her fly it.',[['Where did the kite land?','In Mr. Park’s garden','In a tree','On the roof'],['How did Lina feel before she knocked?','nervous','angry','sleepy'],['What does "politely" mean?','in a kind, respectful way','very loudly','very fast']]],
+['2','The bean','Omar planted a bean in a cup and put it on the windowsill. Every day he gave it a little water. After a week, a tiny green shoot pushed up through the soil. Omar measured it with a ruler and wrote the number in his notebook.',[['Where did Omar put the cup?','On the windowsill','Under his bed','In the fridge'],['Why did the shoot grow?','It got water and light','Omar sang to it','It was magic'],['Why did Omar write numbers in his notebook?','To see how much it grew','To practise spelling','To draw a map']]],
+['3','The rainy-day fort','It rained all Saturday, so Mia and her brother could not go to the park. Instead, they built a fort with chairs and blankets. They took a flashlight inside and read comics. When the rain stopped, they were having so much fun that they stayed in the fort.',[['What did they use to build the fort?','Chairs and blankets','Bricks and wood','Snow'],['Why could they not go to the park?','It was raining','The park was closed','They were sick'],['How did they feel about the day in the end?','They had fun','They were bored','They were scared']]],
+['4','The blue pencil','Sam could not find his blue pencil. He looked in his bag and under his desk. Then he remembered that he had used it in art class. He went back to the art room, and there it was, next to the paint pots.',[['What colour was the pencil?','blue','red','green'],['Where did Sam find it?','In the art room','In his bag','At home'],['What helped Sam find the pencil?','Remembering where he used it','Asking a friend','Buying a new one']]]],
+'10-12':[
+['1','The bridge project','Our class had to build a paper bridge that could hold ten coins. My first design collapsed with only three coins. Instead of giving up, I rolled the paper into tight tubes, because I had read that round shapes spread weight evenly. The new bridge held fourteen coins, more than anyone expected.',[['How many coins did the first design hold?','Three','Ten','Fourteen'],['Why did the tubes work better?','Round shapes spread the weight','They used more glue','They were coloured'],['Which word best describes the narrator?','persistent','careless','lazy']]],
+['2','The night sky','Jade’s grandfather pointed at a bright dot that did not twinkle. "That is not a star," he said, "it is Jupiter." He explained that planets shine steadily because they reflect sunlight, while stars twinkle as their light passes through moving air. Jade decided to check the sky every night for a week.',[['How could they tell the dot was a planet?','It did not twinkle','It was red','It moved fast'],['Why do planets shine?','They reflect sunlight','They burn like fires','They have lamps'],['What does Jade’s plan suggest about her?','She is curious','She is afraid of the dark','She is bored']]],
+['3','The new student','When Tomás joined our class from Spain, he spoke very little English. At lunch he sat alone, reading a football magazine. Priya noticed and asked him which team he supported. They could not say much, but they drew team badges for each other on napkins, laughing. By Friday, three more kids had joined their table.',[['Why did Tomás sit alone at first?','He was new and spoke little English','He did not like lunch','He was in trouble'],['How did Priya and Tomás communicate?','By drawing','By texting','By singing'],['What is the main idea?','Small kind actions can include others','Football is the best sport','Lunch is too short']]],
+['4','Saving up','Leo wanted a bike that cost 120 euros. He earned 10 euros a week by walking his neighbour’s dog. Some weeks he wanted to spend it on snacks, but he put a picture of the bike on his wall to remind himself. After twelve weeks, he had enough.',[['How much did Leo earn each week?','10 euros','12 euros','120 euros'],['Why did he put a picture on the wall?','To remind himself of his goal','To decorate his room','To sell the bike'],['What skill did Leo show?','Patience and planning','Speed','Luck']]]]},
+de:{'7-9':[
+['1','Der verlorene Drachen','Linas roter Drachen flog über den Zaun in Herrn Parks Garten. Sie war nervös, danach zu fragen. Sie klingelte und fragte höflich. Herr Park lächelte und half ihr mit einer Leiter. Dann fragte er, ob er zuschauen dürfe, wie sie den Drachen steigen lässt.',[['Wo ist der Drachen gelandet?','In Herrn Parks Garten','Auf einem Baum','Auf dem Dach'],['Wie fühlte sich Lina, bevor sie klingelte?','nervös','wütend','müde'],['Was bedeutet „höflich“?','freundlich und respektvoll','sehr laut','sehr schnell']]],
+['2','Die Bohne','Omar pflanzte eine Bohne in einen Becher und stellte ihn auf die Fensterbank. Jeden Tag gab er ihr ein wenig Wasser. Nach einer Woche schob sich ein kleiner grüner Trieb aus der Erde. Omar maß ihn mit einem Lineal und schrieb die Zahl in sein Heft.',[['Wo stand der Becher?','Auf der Fensterbank','Unter dem Bett','Im Kühlschrank'],['Warum wuchs der Trieb?','Er bekam Wasser und Licht','Omar sang ihm etwas vor','Es war Zauberei'],['Warum schrieb Omar Zahlen in sein Heft?','Um zu sehen, wie viel sie wächst','Um Schreiben zu üben','Um eine Karte zu malen']]],
+['3','Die Regenhöhle','Am Samstag regnete es den ganzen Tag, also konnten Mia und ihr Bruder nicht auf den Spielplatz. Stattdessen bauten sie eine Höhle aus Stühlen und Decken. Sie nahmen eine Taschenlampe mit hinein und lasen Comics. Als der Regen aufhörte, hatten sie so viel Spaß, dass sie in der Höhle blieben.',[['Woraus bauten sie die Höhle?','Aus Stühlen und Decken','Aus Steinen und Holz','Aus Schnee'],['Warum konnten sie nicht auf den Spielplatz?','Es regnete','Er war geschlossen','Sie waren krank'],['Wie fanden sie den Tag am Ende?','Sie hatten Spaß','Langweilig','Gruselig']]],
+['4','Der blaue Stift','Sam fand seinen blauen Stift nicht. Er suchte in seiner Tasche und unter dem Tisch. Dann fiel ihm ein, dass er ihn im Kunstunterricht benutzt hatte. Er ging zurück in den Kunstraum, und da lag er, neben den Farbtöpfen.',[['Welche Farbe hatte der Stift?','Blau','Rot','Grün'],['Wo fand Sam den Stift?','Im Kunstraum','In seiner Tasche','Zu Hause'],['Was half Sam beim Finden?','Sich zu erinnern, wo er ihn benutzt hatte','Einen Freund fragen','Einen neuen kaufen']]]],
+'10-12':[
+['1','Das Brückenprojekt','Unsere Klasse sollte aus Papier eine Brücke bauen, die zehn Münzen trägt. Mein erster Entwurf brach schon bei drei Münzen zusammen. Statt aufzugeben, rollte ich das Papier zu festen Röhren, weil ich gelesen hatte, dass runde Formen das Gewicht gleichmäßig verteilen. Die neue Brücke trug vierzehn Münzen, mehr als alle erwartet hatten.',[['Wie viele Münzen trug der erste Entwurf?','Drei','Zehn','Vierzehn'],['Warum funktionierten die Röhren besser?','Runde Formen verteilen das Gewicht','Es wurde mehr Kleber benutzt','Sie waren bunt'],['Welches Wort beschreibt die erzählende Person am besten?','ausdauernd','unvorsichtig','faul']]],
+['2','Der Nachthimmel','Jades Opa zeigte auf einen hellen Punkt, der nicht funkelte. „Das ist kein Stern“, sagte er, „das ist Jupiter.“ Er erklärte, dass Planeten ruhig leuchten, weil sie Sonnenlicht zurückwerfen, während Sterne funkeln, weil ihr Licht durch bewegte Luft fällt. Jade beschloss, eine Woche lang jeden Abend den Himmel zu beobachten.',[['Woran erkannten sie, dass der Punkt ein Planet war?','Er funkelte nicht','Er war rot','Er bewegte sich schnell'],['Warum leuchten Planeten?','Sie werfen Sonnenlicht zurück','Sie brennen wie Feuer','Sie haben Lampen'],['Was zeigt Jades Plan über sie?','Sie ist neugierig','Sie hat Angst im Dunkeln','Sie langweilt sich']]],
+['3','Der neue Mitschüler','Als Tomás aus Spanien in unsere Klasse kam, sprach er kaum Deutsch. Beim Mittagessen saß er allein und las eine Fußballzeitschrift. Priya bemerkte es und fragte ihn, welchen Verein er mag. Sie konnten nicht viel sagen, aber sie malten sich lachend Vereinswappen auf Servietten. Am Freitag saßen schon drei weitere Kinder an ihrem Tisch.',[['Warum saß Tomás zuerst allein?','Er war neu und sprach kaum Deutsch','Er mochte das Essen nicht','Er hatte Ärger'],['Wie verständigten sich Priya und Tomás?','Durch Malen','Durch Nachrichten','Durch Singen'],['Was ist die Hauptaussage?','Kleine freundliche Taten beziehen andere ein','Fußball ist der beste Sport','Die Mittagspause ist zu kurz']]],
+['4','Sparen','Leo wünschte sich ein Fahrrad für 120 Euro. Er verdiente 10 Euro pro Woche, indem er mit dem Hund der Nachbarin Gassi ging. Manchmal wollte er das Geld für Süßigkeiten ausgeben, aber er hängte ein Bild vom Fahrrad an seine Wand, um sich zu erinnern. Nach zwölf Wochen hatte er genug.',[['Wie viel verdiente Leo pro Woche?','10 Euro','12 Euro','120 Euro'],['Warum hängte er das Bild auf?','Um sich an sein Ziel zu erinnern','Zur Dekoration','Um das Rad zu verkaufen'],['Welche Fähigkeit zeigte Leo?','Geduld und Planung','Schnelligkeit','Glück']]]]}};
+const REW=[[25,'boat'],[60,'lighthouse'],[120,'rainbow'],[200,'balloon'],[300,'whale']];
+const POOL={'4-6':['happy','sad','angry','scared','surprised','worried'],'7-9':['happy','sad','angry','scared','worried','embarrassed','frustrated','proud','lonely','disappointed'],'10-12':['hurt','stressed','disappointed','guilty','nervous','angry','happy and jealous','proud','lonely','embarrassed','frustrated','worried']};
+const CL=()=>C[S.lang];
+const LP=()=>S.lang==='de'?'d':'';
+
+/* ---------- learning engine ---------- */
+const INT=[0,1,3,7,14,30];
+function review(id,ok){const it=S.items[id]||{b:0,d:0,n:0};it.b=ok?Math.min(5,it.b+1):1;it.d=today()+INT[it.b];it.n++;S.items[id]=it}
+const isDue=id=>!!S.items[id]&&S.items[id].d<=today();
+const MAXLV={word:3,number:3,heart:3};
+function adapt(sk,ok){
+  const h=S.hist[sk];h.push(ok?1:0);if(h.length>6)h.shift();
+  const right=h.reduce((a,b)=>a+b,0),wrong=h.length-right;
+  if(h.length>=6&&right>=5&&S.lv[sk]<MAXLV[sk]){S.lv[sk]++;S.hist[sk]=[];toast(T().up);snd('up');return}
+  if(wrong>=3&&S.lv[sk]>1){S.lv[sk]--;S.hist[sk]=[];toast(T().down)}
+}
+let R={used:new Set(),force:null,lastWrong:false};
+function pickLv(list,lv){
+  if(R.force){const f=list.find(i=>i.id===R.force);R.force=null;if(f){R.used.add(f.id);return f}}
+  const ok=list.filter(i=>(i.l||1)<=lv&&!R.used.has(i.id));
+  const pool=ok.length?ok:list.filter(i=>(i.l||1)<=lv);
+  const due=pool.filter(i=>isDue(i.id));
+  const atLv=pool.filter(i=>(i.l||1)===lv);
+  const unseen=atLv.filter(i=>!S.items[i.id]);
+  let c;
+  if(due.length)c=pick(due);
+  else if(unseen.length&&Math.random()<.7)c=pick(unseen);
+  else if(atLv.length&&Math.random()<.7)c=pick(atLv);
+  else c=pick(pool);
+  R.used.add(c.id);return c;
+}
+
+/* ---------- feedback & voice ---------- */
+let AC=null;
+function snd(k){
+  if(!S.sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const N={good:[[660,0],[880,.12]],bad:[[392,0],[330,.16]],up:[[523,0],[659,.1],[784,.2],[1046,.3]],tap:[[600,0]],pop:[[880,0],[1175,.08]]}[k]||[];
+    const t0=AC.currentTime;
+    N.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=k==='bad'?'sine':'triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(k==='tap'?.06:.14,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+(k==='bad'?.4:.28));
+      o.connect(g);g.connect(AC.destination);o.start(t0+d);o.stop(t0+d+.45)});
+  }catch(e){}
+}
+function gain(sk,n){
+  const before=S.seeds;sk=gardOf(sk);
+  S.seeds+=n;S.xp[sk]=(S.xp[sk]||0)+n;if(SES)SES.seeds+=n;seedUI(true);
+  const r=REW.find(([k])=>before<k&&S.seeds>=k);
+  if(r){later0(()=>{toast(T().unlockT(T().rew[r[1]]));snd('up')},900)}
+}
+const later0=(f,ms)=>setTimeout(f,ms);
+function seedUI(b){$('#seedN').textContent=S.seeds;if(b){const p=$('#seeds');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}}
+let toastT;
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2800)}
+function say(t,force){
+  if(!S.voice&&!force)return;
+  try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(strip(t));
+    const lg=S.lang==='de'?'de':'en';u.lang=lg==='de'?'de-DE':'en-US';
+    const v=(ss.getVoices()||[]).find(x=>(x.lang||'').toLowerCase().startsWith(lg));if(v)u.voice=v;
+    u.rate=.9;u.pitch=1.1;ss.speak(u)}catch(e){}
+}
+const spk=t=>`<button class="spk" data-say="${esc(strip(t))}" aria-label="${T().read}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,true)});
+
+/* ---------- question generators ---------- */
+function qWord(){
+  const a=S.age,lv=S.lv.word,c=CL(),t=T();
+  if(a==='4-6'){
+    const it=pickLv(c.W4.map(([w,p])=>({id:`w4${LP()}:${w}`,w,p})),9);
+    const L=S.lang==='de'?it.w[0].toUpperCase():it.w[0];
+    let d=lv>=3?[...(c.SIM[L]||'')]:[];
+    const rest=shuf(c.pool4.split('').filter(x=>x!==L&&!d.includes(x)));
+    d=d.concat(rest).slice(0,lv);
+    return{id:it.id,sk:'word',kind:'mc',big:true,pic:it.p,prompt:t.letterQ(it.w),opts:shuf([L,...d]),ans:L,hint:t.letterH(it.w,L)};
+  }
+  if(a==='7-9'){
+    const it=pickLv(c.W7.map(([l,w,p])=>({id:`w7${LP()}:${w}`,l,w,p})),lv);
+    const extra=shuf(c.pool7.split('').filter(x=>!it.w.includes(x))).slice(0,lv-1);
+    return{id:it.id,sk:'word',kind:'tiles',pic:it.p,word:it.w,extra,prompt:t.build,say:t.sayBuild+' '+it.w,ans:it.w,hint:t.tilesH+[...it.w].join(' - ')+'.'};
+  }
+  const it=pickLv(c.W10.map(([l,p,ex,an,...d])=>({id:`w10${LP()}:${p}`,l,p,ex,a:an,d})),lv);
+  const prompt=t['rootQ'+it.l](it.p,it.ex),hint=it.l===3?t.rootH3:t['rootH'+it.l](it.p,it.a);
+  return{id:it.id,sk:'word',kind:'mc',prompt,opts:shuf([it.a,...it.d]),ans:it.a,hint};
+}
+const fracs={1:[[1,2],[1,4],[3,4]],3:[[1,5],[2,5],[3,5],[4,5],[1,8],[3,8],[5,8],[7,8],[1,3],[2,3]]};
+function qLine(){
+  const a=S.age,lv=S.lv.number,t=T();let min=0,max,v,label,tol,step,snap=false;
+  if(a==='4-6'){max=[5,10,20][lv-1];v=rnd(1,max-1);label=String(v);snap=true;tol=max>10?1:0;step=1}
+  else if(a==='7-9'){
+    if(lv===1){max=20;v=rnd(1,19);tol=1.5;step=5}
+    else{max=100;v=lv===2?rnd(1,9)*10+(Math.random()<.5?5:0):rnd(3,97);tol=6;step=10}
+    label=String(v);
+  }else{
+    max=1;step=.5;tol=.06;
+    if(lv===2){const n=rnd(1,9);v=n/10;label=t.dec(n)}
+    else{const f=pick(fracs[lv===1?1:3]);v=f[0]/f[1];label=f[0]+'/'+f[1]}
+  }
+  return{sk:'number',kind:'line',min,max,t:v,label,tol,step,snap,prompt:t.lineQ(label),hint:t.lineH};
+}
+function factList(){
+  const a=S.age,L=[],t=T();
+  if(a==='7-9'){
+    for(let x=1;x<=9;x++)for(let y=1;y<=9;y++){
+      if(x+y<=10)L.push({id:`n7:${x}+${y}`,l:1,q:`${x} + ${y}`,a:x+y,h:t.addH1});
+      else if(x+y<=18)L.push({id:`n7:${x}+${y}`,l:2,q:`${x} + ${y}`,a:x+y,h:t.addH2(Math.max(x,y))});
+      L.push({id:`n7:${x+y}-${y}`,l:3,q:`${x+y} − ${y}`,a:x,h:t.subH(y,x+y)});
+    }
+  }else{
+    const TB={1:[2,5,10],2:[3,4,6],3:[7,8,9]};
+    for(const l of [1,2,3])for(const x of TB[l])for(let y=2;y<=10;y++)L.push({id:`n10:${x}x${y}`,l,q:`${x} × ${y}`,a:x*y,h:t.mulH(x,y)});
+  }
+  return L;
+}
+function qFact(){const it=pickLv(factList(),S.lv.number);return{id:it.id,sk:'number',kind:'key',prompt:`${it.q} = ?`,say:T().sayOp(it.q),ans:String(it.a),hint:it.h}}
+function qCount(){
+  const lv=S.lv.number,max=[5,10,12][lv-1];
+  const it=pickLv(Array.from({length:max},(_,i)=>({id:'n4:c'+(i+1),k:i+1})),9);
+  const k=it.k,f=pick(['🍎','🐟','⭐','🌸','🐞']);
+  const d=shuf([k-2,k-1,k+1,k+2].filter(x=>x>0)).slice(0,2);
+  return{id:it.id,sk:'number',kind:'mc',big:true,stars:f.repeat(k),prompt:T().countQ,opts:shuf([k,...d]).map(String),ans:String(k),hint:T().countH};
+}
+function qNumber(i){return i%2===0?qLine():(S.age==='4-6'?qCount():qFact())}
+
+/* ---------- screens ---------- */
+let SES=null,CUR={k:'',c:'',sub:''},keyH=null,playT0=0,VIEW='home';
+document.addEventListener('keydown',e=>{if(keyH)keyH(e)});
+function addUsage(){if(!playT0)return;const d=today(),ms=Date.now()-playT0;if(S.used.d!==d)S.used={d,ms:0};S.used.ms+=ms;logDay(L=>L.m+=ms/6e4);playT0=0;save()}
+function usedMs(){return S.used.d===today()?S.used.ms:0}
+function remainingMs(){return S.limit*6e4-usedMs()-(playT0?Date.now()-playT0:0)}
+function chrome(){
+  const t=T();document.documentElement.lang=S.lang;document.title=S.lang==='de'?'EDUK-Insel':'EDUK island';
+  $('#grown').textContent=t.grown;$('#lang').textContent=t.langBtn;$('#lang').setAttribute('lang',S.lang==='de'?'en':'de');
+  $('#seeds').title=t.seedsT;$('#logo').setAttribute('aria-label',t.home);
+}
+function plant(x,y,st,col){
+  const h=22+st*16,top=y-h;let s=`<path d="M${x} ${y} Q${x-4} ${y-h/2} ${x} ${top}" stroke="#2f7d32" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="${x-11}" cy="${y-h*.45}" rx="11" ry="5" fill="#4caf50" transform="rotate(-30 ${x-11} ${y-h*.45})"/><ellipse cx="${x+11}" cy="${y-h*.6}" rx="11" ry="5" fill="#4caf50" transform="rotate(30 ${x+11} ${y-h*.6})"/>`;
+  if(st===1)s+=`<circle cx="${x}" cy="${top}" r="5" fill="#66bb6a"/>`;
+  if(st===2)s+=`<ellipse cx="${x}" cy="${top}" rx="7" ry="10" fill="${col}"/>`;
+  if(st>=3){for(let i=0;i<6;i++){const a=i*Math.PI/3;s+=`<circle cx="${(x+Math.cos(a)*11).toFixed(1)}" cy="${(top+Math.sin(a)*11).toFixed(1)}" r="9" fill="${col}"/>`}s+=`<circle cx="${x}" cy="${top}" r="7" fill="#ffd34d"/>`}
+  if(st>=4)for(const dx of [-34,34]){const fx=x+dx,fy=y-26;s+=`<path d="M${fx} ${y} L${fx} ${fy}" stroke="#2f7d32" stroke-width="4"/>`;for(let i=0;i<5;i++){const a=i*Math.PI*2/5;s+=`<circle cx="${(fx+Math.cos(a)*7).toFixed(1)}" cy="${(fy+Math.sin(a)*7).toFixed(1)}" r="6" fill="${col}"/>`}s+=`<circle cx="${fx}" cy="${fy}" r="4" fill="#ffd34d"/>`}
+  return s;
+}
+const has=k=>REW.some(([n,id])=>id===k&&S.seeds>=n);
+function rewSky(){let s='';
+  if(has('rainbow'))s+=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa'].map((c,i)=>`<path d="M${250+i*8} 118 A${150-i*8} ${100-i*8} 0 0 1 ${550-i*8} 118" stroke="${c}" stroke-width="8" fill="none" opacity=".85"/>`).join('');
+  if(has('balloon'))s+=`<g transform="translate(205 70)"><ellipse cx="0" cy="0" rx="26" ry="31" fill="#e8457a"/><path d="M-26 0 Q0 8 26 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M-12 27 L-7 44 M12 27 L7 44" stroke="#795548" stroke-width="2"/><rect x="-9" y="44" width="18" height="13" rx="3" fill="#8d6e63"/></g>`;
+  return s}
+function rewSea(){let s='';
+  if(has('boat'))s+=`<g transform="translate(95 105)"><path d="M-34 0 H34 L22 16 H-22 Z" fill="#8d6e63"/><path d="M0 -50 V0" stroke="#5d4037" stroke-width="3"/><path d="M2 -48 L30 -6 H2 Z" fill="#fff"/><path d="M-2 -40 L-24 -6 H-2 Z" fill="#ffd34d"/></g>`;
+  if(has('lighthouse'))s+=`<g transform="translate(42 470)"><path d="M-12 0 L-8 -70 H8 L12 0 Z" fill="#fff"/><path d="M-11 -18 H11 M-9.5 -45 H9.5" stroke="#e53935" stroke-width="9"/><rect x="-10" y="-84" width="20" height="14" fill="#ffd34d"/><path d="M-12 -84 L0 -96 L12 -84 Z" fill="#e53935"/></g>`;
+  if(has('whale'))s+=`<g transform="translate(700 470)"><path d="M-40 0 Q-30 -30 10 -24 Q36 -20 40 0 Z" fill="#5c6bc0"/><path d="M40 -6 L58 -18 L54 2 Z" fill="#5c6bc0"/><circle cx="-18" cy="-12" r="3" fill="#fff"/><path d="M-5 -26 Q-10 -44 -18 -40 M-5 -26 Q0 -46 8 -42" stroke="#bbdefb" stroke-width="3" fill="none"/></g>`;
+  return s}
+function bflies(){return Object.entries(GPOS).filter(([k])=>Math.floor((S.xp[k]||0)/10)>=3).map(([k,[c,x,y]])=>`<g transform="translate(${x+52} ${y-58})"><ellipse cx="-6" cy="0" rx="7" ry="10" fill="${c}" opacity=".85"/><ellipse cx="6" cy="0" rx="7" ry="10" fill="${c}" opacity=".85"/><rect x="-1.5" y="-8" width="3" height="16" rx="1.5" fill="#1d2a3a"/></g>`).join('')}
+function island(){
+  const t=T();
+  const g=Object.entries(GPOS).map(([k,[col,x,y]])=>{const st=Math.min(4,Math.floor((S.xp[k]||0)/10));
+    return`<g class="gd" data-g="${k}" role="button" tabindex="0" aria-label="${esc(t.playAria(GN(k),GG(k)))}"><ellipse class="soil" cx="${x}" cy="${y}" rx="72" ry="24" fill="#8a5a3b"/><ellipse cx="${x}" cy="${y-4}" rx="62" ry="15" fill="#a06b46"/>${plant(x,y-4,st,col)}<text x="${x}" y="${y+46}" text-anchor="middle">${esc(GN(k))}</text></g>`}).join('');
+  const waves=[[90,70],[700,60],[60,440],[720,450],[330,30],[520,465]].map(([x,y])=>`<path d="M${x} ${y} q12 -10 24 0 t24 0" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('');
+  return`<svg class="isle" viewBox="0 0 800 500" role="img" aria-label="${esc(t.isleAria)}">
+  <rect width="800" height="500" fill="var(--sea)"/>${waves}${rewSky()}
+  <circle cx="740" cy="40" r="70" fill="#ffd34d" opacity=".9"/>
+  <path d="M55 275 C50 135 215 70 400 78 C600 70 765 140 752 275 C762 405 600 478 400 470 C205 478 45 410 55 275Z" fill="#f2d49b"/>
+  <path d="M90 275 C88 160 230 105 400 112 C585 105 722 165 715 275 C722 380 585 440 400 434 C228 440 92 385 90 275Z" fill="#8ccf6e"/>
+  <g transform="translate(400 282)"><ellipse cx="0" cy="22" rx="30" ry="6" fill="#000" opacity=".12"/><path d="M-26 18 C-30 -10 -16 -30 0 -30 C16 -30 30 -10 26 18 Z" fill="${esc(S.buddy||BUDDY[0])}"/><circle cx="-9" cy="-8" r="6" fill="#fff"/><circle cx="9" cy="-8" r="6" fill="#fff"/><circle cx="-8" cy="-7" r="3" fill="#1d2a3a"/><circle cx="10" cy="-7" r="3" fill="#1d2a3a"/><path d="M-8 5 Q0 12 8 5" stroke="#1d2a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M0 -30 Q4 -42 12 -40" stroke="#2f7d32" stroke-width="3" fill="none"/><ellipse cx="13" cy="-41" rx="6" ry="3" fill="#4caf50"/></g>
+  ${g}${bflies()}${rewSea()}</svg>`;
+}
+function home(){
+  epoch++;keyH=null;SES=null;addUsage();VIEW='home';chrome();
+  if(!DB.profiles[DB.cur])return newProfile(true);
+  if(!S.age)return ageScreen();
+  const t=T(),rem=remainingMs()>15e3;
+  app.innerHTML=`<section class="home">
+   <div class="hero"><div><h1>${S.name?esc(t.hi(S.name)):t.title}</h1><p>${S.sessions?t.greetBack:t.greetNew} ${t.bloom}</p>${pids().length>1?`<p><button class="stop" id="sw">${t.switchP}</button></p>`:''}</div>
+   ${rem?`<button class="btn" id="go">${t.start}</button>`:''}</div>
+   ${rem?'':`<div class="rest"><p class="big2">${t.doneT}</p><p>${t.doneX}</p></div>`}
+   ${island()}
+   <p class="note">${rem?t.tapHint:''}${t.minsLeft(Math.max(0,Math.round(remainingMs()/6e4)),S.limit)} ${(()=>{const r=REW.find(([k])=>S.seeds<k);return r?t.nextSur(r[0]):t.allSur})()}</p>
+  </section>`;
+  if($('#sw'))$('#sw').onclick=whoScreen;
+  if(rem){$('#go').onclick=startSession;
+    app.querySelectorAll('.gd').forEach(el=>{const f=()=>freePlay(el.dataset.g);el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});}
+  else app.querySelectorAll('.gd').forEach(el=>{el.removeAttribute('role');el.removeAttribute('tabindex');el.style.cursor='default'});
+}
+function whoScreen(){
+  epoch++;VIEW='who';chrome();const t=T();
+  app.innerHTML=`<section class="play"><div class="card"><h1 style="font-size:clamp(32px,5vw,46px)">${t.whoT}</h1>
+  <div class="age">${pids().map(id=>{const p=DB.profiles[id];return`<button data-p="${esc(id)}"><svg width="54" height="54" viewBox="-30 -34 60 60" aria-hidden="true"><path d="M-26 18 C-30 -10 -16 -30 0 -30 C16 -30 30 -10 26 18 Z" fill="${esc(p.buddy||BUDDY[0])}"/><circle cx="-9" cy="-8" r="6" fill="#fff"/><circle cx="9" cy="-8" r="6" fill="#fff"/><circle cx="-8" cy="-7" r="3" fill="#1d2a3a"/><circle cx="10" cy="-7" r="3" fill="#1d2a3a"/></svg><br>${esc(p.name||'Pip')}<span>${esc((p.age||'').replace('-','–'))}</span></button>`}).join('')}</div></div></section>`;
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{useProfile(b.dataset.p);save();seedUI();home()});
+}
+function newProfile(first,lang){
+  lang=lang||S.lang;epoch++;VIEW='new';chrome();const t=STR[lang];let col=BUDDY[pids().length%BUDDY.length];
+  app.innerHTML=`<section class="play"><div class="card">
+  <div class="row seg" id="lg" aria-label="${t.langPick}"><button data-l="de" class="${lang==='de'?'on':''}" lang="de">Deutsch</button><button data-l="en" class="${lang==='en'?'on':''}" lang="en">English</button></div>
+  <h1 style="font-size:clamp(32px,5vw,46px)">${first?t.greetNew:t.newP}</h1>
+  <form id="pf" class="grid" style="max-width:520px;justify-items:center">
+   <label for="pn" class="sub">${t.nameL}</label><div class="idea-in"><input id="pn" maxlength="20" autocomplete="off"></div>
+   <p class="sub">${t.pickBuddy}</p><div class="row" id="bc">${BUDDY.map(c=>`<button type="button" data-c="${c}" aria-label="${c}" style="width:52px;height:52px;border-radius:50%;border:4px solid ${c===col?'var(--ink)':'transparent'};background:${c}"></button>`).join('')}</div>
+   <button class="btn">${t.cont}</button></form></div></section>`;
+  $('#bc').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;col=b.dataset.c;$('#bc').querySelectorAll('button').forEach(x=>x.style.borderColor=x.dataset.c===col?'var(--ink)':'transparent')};
+  $('#lg').onclick=e=>{const b=e.target.closest('[data-l]');if(b)newProfile(first,b.dataset.l)};
+  $('#pf').onsubmit=e=>{e.preventDefault();let id='p'+Date.now().toString(36);DB.profiles[id]=fresh($('#pn').value.trim(),col);DB.profiles[id].lang=lang;useProfile(id);save();seedUI();ageScreen()};
+}
+function ageScreen(){
+  VIEW='age';const t=T();
+  app.innerHTML=`<section class="play"><div class="card">
+  <div class="row seg" id="lg" aria-label="${t.langPick}"><button data-l="de" class="${S.lang==='de'?'on':''}" lang="de">Deutsch</button><button data-l="en" class="${S.lang==='en'?'on':''}" lang="en">English</button></div>
+  <h1 style="font-size:clamp(32px,5vw,46px)">${t.ageT}</h1>
+  <p class="sub">${t.ageS}</p>
+  <div class="age">${[['4-6','4–6'],['7-9','7–9'],['10-12','10–12']].map(([k,l],i)=>`<button data-a="${k}">${l}<span>${t.ages[i]}</span></button>`).join('')}</div></div></section>`;
+  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{setAge(b.dataset.a);home()});
+  $('#lg').onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)};
+}
+function setAge(a){if(S.age!==a){S.age=a;S.lv=LV0();S.hist={word:[],number:[],heart:[]};S.voice=a==='4-6'}save()}
+function setLang(l){
+  if(l!==S.lang){S.lang=l;S.lv.word=1;S.lv.heart=1;S.hist.word=[];S.hist.heart=[];save()}
+  chrome();
+  if(VIEW==='age')ageScreen();else if(VIEW==='parent')parent();else if(SES||VIEW==='play'){if(SES)wrap(true);else home()}else if(VIEW==='wrap')wrap(false,true);else home();
+}
+
+function frame(html){
+  VIEW='play';const t=T();
+  const dots=SES?`<div class="dots" aria-label="${t.stepAria(SES.i+1,SES.steps.length)}">${SES.steps.map((_,i)=>`<b class="${i<SES.i?'done':i===SES.i?'on':''}"></b>`).join('')}</div>`:'<div class="dots"></div>';
+  const title=CUR.k==='warm'?t.warm:GG(CUR.k);
+  app.innerHTML=`<section class="play"><div class="bar"><span class="chip"><i style="background:${CUR.c}"></i>${esc(title)}</span>${dots}<button class="stop" id="stop">${t.stop}</button></div><div class="card">${CUR.sub?`<p class="sub">${esc(CUR.sub)}</p>`:''}${html}</div></section>`;
+  $('#stop').onclick=()=>{keyH=null;if(SES){epoch++;wrap(true)}else home()};
+}
+
+function runRound(gen,n,done){
+  let k=0;R.lastWrong=false;
+  const next=()=>{if(k>=n)return done();const q=gen(k);k++;CUR.sub=T().q(k,n);showQ(q,next)};
+  next();
+}
+function onAns(q,ok){
+  if(q.id)review(q.id,ok);
+  if(q.sk&&MAXLV[q.sk]&&!q.noAdapt)adapt(q.sk,ok);
+  let msg='';
+  if(ok){msg=R.lastWrong?T().comeback:pick(T().praise);gain(q.sk,R.lastWrong?2:1)}
+  logDay(L=>{L.t++;if(ok)L.c++});
+  R.lastWrong=!ok;save();return msg;
+}
+function showQ(q,cb){
+  keyH=null;const t=T();
+  const sayT=q.say||q.prompt;
+  frame(`<div class="qhead">${q.pic?`<div class="pic" aria-hidden="true">${q.pic}</div>`:''}${q.stars?`<div class="stars" aria-label="${t.countAria}">${[...q.stars].join(' ')}</div>`:''}${q.story?`<p class="story">${esc(q.story)}</p>`:''}<p class="prompt">${q.prompt}</p>${spk((q.story?q.story+' ':'')+strip(sayT))}</div><div id="ans" style="width:100%;display:grid;justify-items:center;gap:16px"></div><div id="fb" class="fb" aria-live="polite"></div>`);
+  say((q.story?q.story+' ':'')+sayT);
+  const A=$('#ans');let done=false;
+  const finish=(ok,ansText)=>{
+    if(done)return;done=true;keyH=null;
+    const m=onAns(q,ok),fb=$('#fb');
+    const shown=ansText||(q.fmtAns?q.fmtAns(q.ans):q.ans);
+    fb.className='fb '+(ok?'good':'nope');snd(ok?'good':'bad');
+    fb.innerHTML=`<p>${ok?esc(m):`<b>${pick(t.notyet)}</b> ${t.ansIs} <b>${esc(shown)}</b>. ${esc(q.hint||'')}`}</p><button class="btn" id="nx">${t.next}</button>`;
+    say(ok?m:t.sayNo+' '+shown+'. '+(q.hint||''));
+    const nx=$('#nx');nx.focus();nx.onclick=()=>cb(ok);
+  };
+  if(q.kind==='mc'){
+    A.innerHTML=`<div class="opts${q.big?' big':''}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${q.fmt?q.fmt(o):esc(o)}</button>`).join('')}</div>`;
+    A.onclick=e=>{const b=e.target.closest('.opt');if(!b||done)return;const ok=q.opts[+b.dataset.i]===q.ans;b.classList.add(ok?'right':'wrong');
+      if(!ok)A.querySelectorAll('.opt').forEach(x=>{if(q.opts[+x.dataset.i]===q.ans)x.classList.add('right')});finish(ok)};
+  }else if(q.kind==='tiles'){
+    const letters=shuf([...q.word,...q.extra]);let sel=[];
+    const draw=()=>{A.innerHTML=`<div class="slots">${[...q.word].map((_,i)=>`<button class="slot" data-s="${i}" aria-label="${t.slot(i+1)}">${sel[i]!=null?letters[sel[i]]:''}</button>`).join('')}</div><div class="tiles">${letters.map((l,i)=>`<button class="tile" data-t="${i}" ${sel.includes(i)||done?'disabled':''}>${l}</button>`).join('')}</div>${done?'':`<button class="btn" id="chk" ${sel.length===q.word.length?'':'disabled'}>${t.check}</button>`}`;
+      const c=$('#chk');if(c)c.onclick=()=>{const w=sel.map(i=>letters[i]).join('');finish(w===q.word);draw()}};
+    A.onclick=e=>{if(done)return;const tl=e.target.closest('.tile'),s=e.target.closest('.slot');
+      if(tl&&sel.length<q.word.length){sel.push(+tl.dataset.t);say(letters[+tl.dataset.t]);draw()}
+      else if(s&&sel[+s.dataset.s]!=null){sel.splice(+s.dataset.s,1);draw()}};
+    draw();
+  }else if(q.kind==='line'){
+    const X=v=>40+(v-q.min)/(q.max-q.min)*520;let ticks='';
+    for(let v=q.min;v<=q.max+1e-9;v+=q.step)ticks+=`<line x1="${X(v)}" y1="58" x2="${X(v)}" y2="${(Math.abs(v-q.min)<1e-9||Math.abs(v-q.max)<1e-9)?92:82}" stroke="currentColor" stroke-width="3"/>`;
+    A.innerHTML=`<svg class="nl" viewBox="0 0 600 150" role="img" aria-label="${esc(t.lineAria(q.min,q.max))}"><rect width="600" height="150" fill="transparent"/><line x1="40" y1="70" x2="560" y2="70" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>${ticks}<text x="40" y="122" text-anchor="middle">${q.min}</text><text x="560" y="122" text-anchor="middle">${q.max}</text><g id="mk"></g></svg><p class="sub">${t.tapLine}</p>`;
+    const svg=A.querySelector('svg');
+    svg.onclick=e=>{if(done)return;const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*600;let v=q.min+(Math.min(560,Math.max(40,x))-40)/520*(q.max-q.min);if(q.snap)v=Math.round(v);
+      const ok=Math.abs(v-q.t)<=q.tol+1e-9;
+      const mine=`<path d="M${X(v)} 66 l-11 -22 h22z" fill="var(--coral)"/>`;
+      const right=`<line x1="${X(q.t)}" y1="40" x2="${X(q.t)}" y2="70" stroke="#3fa34d" stroke-width="4"/><circle cx="${X(q.t)}" cy="70" r="9" fill="#3fa34d"/><text x="${X(q.t)}" y="32" text-anchor="middle" fill="#3fa34d">${esc(q.label)}</text>`;
+      A.querySelector('#mk').innerHTML=mine+right;finish(ok,q.label)};
+  }else if(q.kind==='key'){
+    let v='';
+    const draw=()=>{A.innerHTML=`<div class="disp" aria-live="polite">${v||'&nbsp;'}</div><div class="pad">${['1','2','3','4','5','6','7','8','9','del','0','ok'].map(k=>`<button class="key${k==='ok'?' go':''}" data-k="${k}" ${(k==='ok'&&!v)||done?'disabled':''} aria-label="${k==='del'?t.del:k==='ok'?t.check:k}">${k==='del'?'⌫':k==='ok'?t.check:k}</button>`).join('')}</div>`};
+    const press=k=>{if(done)return;if(k==='del')v=v.slice(0,-1);else if(k==='ok'){if(v){finish(v===q.ans);draw()}return}else if(v.length<3)v+=k;draw()};
+    A.onclick=e=>{const b=e.target.closest('.key');if(b)press(b.dataset.k)};
+    keyH=e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('del');else if(e.key==='Enter'&&v){e.preventDefault();press('ok')}};
+    draw();
+  }
+}
+
+/* ---------- games ---------- */
+function gWord(done){runRound(()=>qWord(),6,done)}
+function gNumber(done){runRound(i=>qNumber(i),6,done)}
+function gHeart(done){
+  const t=T(),fn=FN[S.lang],pool=POOL[S.age],you=S.age==='10-12';
+  const list=CL().H[S.age].map(([n,s,f,k,b1,b2,tip])=>({id:`h${LP()}${S.age.split('-')[0]}:${n}`,s,f,k,b:[b1,b2],tip}));
+  let n=0;R.lastWrong=false;
+  const one=()=>{
+    if(n>=3)return done();n++;
+    const it=pickLv(list,9),cnt=S.lv.heart+2;
+    const fo=shuf([it.f,...shuf(pool.filter(x=>x!==it.f)).slice(0,cnt-1)]);
+    CUR.sub=t.story(n);
+    showQ({sk:'heart',kind:'mc',story:it.s,prompt:you?t.feelYou:t.feelThey,opts:fo,ans:it.f,fmt:o=>`<span class="em" aria-hidden="true">${FE[o]||''}</span>${esc(fn[o]||o)}`,fmtAns:o=>fn[o]||o,hint:it.tip},ok1=>{
+      showQ({sk:'heart',noAdapt:true,kind:'mc',story:it.s,prompt:you?t.stepQ:t.kindQ,opts:shuf([it.k,...it.b]),ans:it.k,hint:t.kindH},ok2=>{review(it.id,ok1&&ok2);save();one()});
+    });
+  };
+  one();
+}
+const SHAPES=[['#ff6b4a','<circle cx="50" cy="50" r="40"/>'],['#2a9fd6','<rect x="12" y="12" width="76" height="76" rx="10"/>'],['#3fa34d','<path d="M50 8 L92 88 H8Z"/>'],['#8e5bd6','<path d="M50 6 L61 38 H95 L67 58 L78 92 L50 72 L22 92 L33 58 L5 38 H39Z"/>'],['#f4b400','<path d="M50 88 C10 60 5 30 28 18 C40 12 50 22 50 30 C50 22 60 12 72 18 C95 30 90 60 50 88Z"/>'],['#e8457a','<path d="M50 6 L94 50 L50 94 L6 50Z"/>'],['#00897b','<path d="M50 6 A44 44 0 1 0 94 50 A34 34 0 1 1 50 6Z"/>'],['#795548','<path d="M20 30 H80 V70 H20Z M35 15 H65 V30 H35Z"/>'],['#5c6bc0','<path d="M50 8 L90 30 V70 L50 92 L10 70 V30Z"/>']];
+function gPuzzle(done){
+  const t=T(),np={'4-6':4,'7-9':6,'10-12':9}[S.age],base={'4-6':2,'7-9':3,'10-12':4}[S.age];
+  let L=S.lv.puzzle||base,trial=0,fails=0;
+  const pads=SHAPES.slice(0,np);
+  const board=msg=>{frame(`<p class="prompt" id="pm">${msg}</p><div class="grid g${np}">${pads.map((p,i)=>`<button class="padb" data-p="${i}" style="--c:${p[0]}" aria-label="${t.shapes[i]}" disabled><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${p[0]}">${p[1]}</g></svg></button>`).join('')}</div><div id="fb" class="fb" aria-live="polite"></div>`)};
+  const lit=(i,ms)=>{const b=app.querySelector(`[data-p="${i}"]`);if(!b)return;b.classList.add('lit');later(()=>b.classList.remove('lit'),ms)};
+  const speed=S.age==='4-6'?900:S.age==='7-9'?750:650;
+  const playSeq=(seq,then)=>{seq.forEach((p,j)=>later(()=>lit(p,speed*.6),600+j*speed));later(then,600+seq.length*speed)};
+  const one=()=>{
+    if(trial>=5){S.lv.puzzle=L;save();return done()}
+    trial++;CUR.sub=t.round(trial,L);
+    const seq=Array.from({length:L},()=>rnd(0,np-1));
+    board(t.watch);say(t.sayWatch);
+    playSeq(seq,()=>{
+      $('#pm').textContent=t.turn;say(t.sayTurn);
+      let pos=0;const bs=app.querySelectorAll('.padb');bs.forEach(b=>b.disabled=false);
+      const end=ok=>{
+        bs.forEach(b=>b.disabled=true);
+        const fb=$('#fb');
+        if(ok){const m=fails?t.comeback:pick(t.praise);gain('puzzle',1+(L>(S.best||0)?1:0));S.best=Math.max(S.best||0,L);L=Math.min(9,L+1);fails=0;
+          fb.className='fb good';fb.innerHTML=`<p>${esc(m)} ${t.nextHas(L)}</p><button class="btn" id="nx">${t.next}</button>`;say(m)}
+        else{fails++;if(fails>=2){L=Math.max(2,L-1);fails=0}
+          fb.className='fb nope';fb.innerHTML=`<p>${t.pzNo}</p>`;say(t.sayPzNo);
+          later(()=>playSeq(seq,()=>{fb.insertAdjacentHTML('beforeend',`<button class="btn" id="nx">${t.next}</button>`);$('#nx').onclick=one;$('#nx').focus()}),900);}
+        const nx=$('#nx');if(nx){nx.onclick=one;nx.focus()}
+        save();
+      };
+      app.querySelector('.grid').onclick=e=>{const b=e.target.closest('.padb');if(!b||b.disabled)return;const p=+b.dataset.p;lit(p,250);snd('tap');
+        if(p!==seq[pos])return end(false);pos++;if(pos===seq.length)end(true)};
+    });
+  };
+  one();
+}
+function gIdea(done){
+  const t=T(),obj=pick(CL().OBJ),young=S.age==='4-6',wide=S.age==='10-12';
+  let ideas=[],count=0,left=120;
+  CUR.sub=t.ideaSub;
+  const ask=young?t.ask4(obj):wide?t.ask10(obj):t.ask7(obj);
+  frame(`<p class="prompt">${esc(ask)}</p>${spk(ask)}<div class="tbar" aria-hidden="true"><i id="tb" style="width:100%"></i></div><p class="sub" id="tl">${t.think}</p>
+  ${young?`<button class="btn" id="plus" style="font-size:28px;padding:16px 34px">${t.plus}</button><div class="stars" id="st" aria-live="polite"></div>`:`<form class="idea-in" id="f"><input id="in" maxlength="60" placeholder="${t.ph}" aria-label="${t.yourIdea}" autocomplete="off"><button class="btn">${t.add}</button></form><div class="ilist" id="il" aria-live="polite"></div>`}
+  <button class="btn alt" id="fin">${t.fin}</button>`);
+  say(ask);
+  const tick=()=>{left--;const tb=$('#tb');if(!tb)return;tb.style.width=Math.max(0,left/120*100)+'%';if(left>0)later(tick,1000);else $('#tl').textContent=t.timeUp};
+  later(tick,1000);
+  if(young){$('#plus').onclick=()=>{count++;$('#st').textContent='⭐'.repeat(Math.min(count,20));say(pick(t.cheers))}}
+  else{$('#f').onsubmit=e=>{e.preventDefault();const v=$('#in').value.trim();if(!v)return;ideas.push(v);$('#in').value='';$('#il').innerHTML=ideas.map(x=>`<span>${esc(x)}</span>`).join(' · ');$('#in').focus()}}
+  $('#fin').onclick=()=>{
+    const n=young?count:ideas.length;
+    gain('idea',Math.min(10,Math.max(1,n)));save();
+    if(!young&&ideas.length>=2){
+      frame(`<p class="prompt">${t.found(n)}</p><div class="ilist">${ideas.map((x,i)=>`<button data-i="${i}">${esc(x)}</button>`).join('')}</div><div id="fb" class="fb"></div>`);
+      app.querySelector('.ilist').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.classList.add('fav');S.ideas=[ideas[+b.dataset.i],...S.ideas].slice(0,10);save();
+        app.querySelector('.ilist').onclick=null;const fb=$('#fb');fb.className='fb good';fb.innerHTML=`<p>${t.inventor}</p><button class="btn" id="nx">${t.next}</button>`;$('#nx').onclick=done;$('#nx').focus()};
+    }else{frame(`<p class="big2">${t.nIdeas(n)}</p><p class="prompt">${t.moreIdeas}</p><button class="btn" id="nx">${t.next}</button>`);$('#nx').onclick=done}
+  };
+}
+function gCalm(done){
+  const t=T(),inS=S.age==='4-6'?4:5,cyc=3;let c=0;
+  CUR.sub=t.calmSub;
+  frame(`<p class="prompt" id="cm">${t.comfy}</p><svg class="balloon" viewBox="0 0 260 300" aria-hidden="true"><path d="M130 230 Q120 260 135 295" stroke="var(--mut)" stroke-width="3" fill="none"/><circle id="bl" cx="130" cy="130" r="95" fill="#2a9fd6" style="transform:scale(.45)"/><path d="M122 222 L138 222 L130 232Z" fill="#2a9fd6"/></svg><p class="sub" id="cc"></p>`);
+  say(t.comfy);
+  const bl=$('#bl');bl.style.transitionDuration=inS+'s';
+  const breathe=()=>{
+    if(c>=cyc){$('#cm').textContent=S.age==='10-12'?t.calm10:t.calmDone;gain('calm',3);save();
+      const b=document.createElement('button');b.className='btn';b.id='nx';b.textContent=t.next;b.onclick=done;app.querySelector('.card').appendChild(b);b.focus();return}
+    c++;$('#cc').textContent=t.bN(c,cyc);
+    $('#cm').textContent=t.bIn;say(t.sayIn);bl.style.transform='scale(1)';
+    later(()=>{$('#cm').textContent=t.bOut;say(t.sayOut);bl.style.transform='scale(.45)';later(breathe,inS*1000+300)},inS*1000+300);
+  };
+  later(breathe,1500);
+}
+function gStory(done){
+  const t=T();
+  if(S.age==='4-6'){
+    CUR.k='rhyme';
+    const list=RHY[S.lang].map(([w,p,r,rp,d1,p1,d2,p2])=>({id:`r4${LP()}:${w}`,w,p,r,rp,d:[[d1,p1],[d2,p2]]}));
+    runRound(()=>{const it=pickLv(list,9);const opts=shuf([[it.r,it.rp],...it.d]);
+      return{id:it.id,sk:'word',noAdapt:true,kind:'mc',pic:it.p,prompt:t.rhymeQ(it.w),opts:opts.map(o=>o[0]),fmt:o=>{const f=opts.find(x=>x[0]===o);return`<span class="em" aria-hidden="true">${f[1]}</span>${esc(o)}`},ans:it.r,hint:t.rhymeH(it.w,it.r)}},6,done);
+    return;
+  }
+  const list=STORY[S.lang][S.age].map(([n,ti,tx,qs])=>({id:`st${S.age.split('-')[0]}${LP()}:${n}`,ti,tx,qs}));
+  const it=pickLv(list,9);let k=0,right=0;R.lastWrong=false;
+  const next=()=>{
+    if(k>=it.qs.length){review(it.id,right>=2);save();return done()}
+    const [q,a,...d]=it.qs[k];k++;CUR.sub=it.ti+' · '+t.storyQ(k,it.qs.length);
+    showQ({sk:'word',noAdapt:true,kind:'mc',story:it.tx,prompt:esc(q),opts:shuf([a,...d]),ans:a,hint:t.storyRead},ok=>{if(ok)right++;next()});
+  };
+  next();
+}
+function gSwitch(done){
+  const t=T();let lv=S.lv.sw||(S.age==='4-6'?1:2);
+  const N={1:10,2:12,3:14}[lv];
+  const RED='#e53935',BLUE='#1e88e5',CIR='<circle cx="50" cy="50" r="38"/>',STAR='<path d="M50 6 L61 38 H95 L67 58 L78 92 L50 72 L22 92 L33 58 L5 38 H39Z"/>';
+  const shape=(c,sh,b)=>`<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><g fill="${c}" ${b?'stroke="var(--ink)" stroke-width="7"':''}>${sh}</g></svg>`;
+  // rules per card
+  const rules=[];let r=Math.random()<.5?'c':'s';
+  if(lv===1){for(let i=0;i<N;i++)rules.push(i<N/2?r:(r==='c'?'s':'c'))}
+  else if(lv===2){let left=rnd(3,4);for(let i=0;i<N;i++){if(left===0){r=r==='c'?'s':'c';left=rnd(3,4)}rules.push(r);left--}}
+  else for(let i=0;i<N;i++)rules.push(Math.random()<.5?'c':'s');
+  let i=0,right=0,errs=0;
+  const ruleText=x=>lv===3?t.sw3:(x==='c'?t.swC:t.swS);
+  const card=()=>{
+    if(i>=N){
+      const acc=right/N;if(acc>=.9&&lv<3)lv++;else if(acc<.65&&lv>1)lv--;S.lv.sw=lv;
+      gain('puzzle',Math.max(1,Math.ceil(right/2)));save();
+      CUR.sub='';frame(`<p class="big2">${esc(t.swEnd(right,N))}</p><p class="prompt">${esc(errs?t.comeback:pick(t.praise))} ${esc(t.swTip)}</p><button class="btn" id="nx">${t.next}</button>`);
+      say(t.swEnd(right,N));$('#nx').onclick=done;$('#nx').focus();return;
+    }
+    const rule=rules[i],red=Math.random()<.5; // card is red star or blue circle (conflict cards)
+    const cc=red?RED:BLUE,cs=red?STAR:CIR,border=lv===3&&rule==='s';
+    const ans=rule==='c'?(red?0:1):(red?1:0); // bin 0: red circle, bin 1: blue star
+    const announce=i===0||(lv<3&&rules[i]!==rules[i-1]);
+    CUR.sub=t.swSub(i+1,N);
+    const show=()=>{
+      frame(`<p class="prompt" id="rl">${esc(ruleText(rule))}</p><div style="width:min(150px,36vw);height:min(150px,36vw)" aria-label="${esc(t.swNames[red?2:3])}">${shape(cc,cs,border)}</div>
+      <div class="opts" style="grid-template-columns:1fr 1fr;max-width:420px"><button class="opt" data-b="0" aria-label="${esc(t.swNames[0])}" style="height:130px">${shape(RED,CIR)}</button><button class="opt" data-b="1" aria-label="${esc(t.swNames[1])}" style="height:130px">${shape(BLUE,STAR)}</button></div><div id="fb" class="fb" aria-live="polite"></div>`);
+      app.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||b.dataset.done)return;app.querySelectorAll('[data-b]').forEach(x=>x.dataset.done=1);
+        const ok=+b.dataset.b===ans;b.classList.add(ok?'right':'wrong');snd(ok?'good':'bad');logDay(L=>{L.t++;if(ok)L.c++});
+        const fb=$('#fb');fb.className='fb '+(ok?'good':'nope');
+        if(ok){right++;fb.innerHTML=`<p>${esc(pick(t.swYes))}</p>`;i++;later(card,700)}
+        else{errs++;app.querySelectorAll('[data-b]')[ans].classList.add('right');fb.innerHTML=`<p>${esc(rule==='c'?t.swHC:t.swHS)}</p><button class="btn" id="nx">${t.next}</button>`;i++;$('#nx').onclick=card;$('#nx').focus()}
+      };
+    };
+    if(announce){CUR.sub=t.swSub(i+1,N);frame(`<p class="big2">${i?t.swNew:''}</p><p class="prompt">${esc(ruleText(rule))}</p>${spk(ruleText(rule))}<button class="btn" id="nx">${t.go}</button>`);say(ruleText(rule));$('#nx').onclick=show;$('#nx').focus()}
+    else show();
+  };
+  card();
+}
+const GAMES={word:gWord,number:gNumber,puzzle:gPuzzle,heart:gHeart,idea:gIdea,calm:gCalm,story:gStory,switch:gSwitch};
+const variant=g=>g==='word'?(Math.random()<(S.age==='4-6'?.35:.45)?'story':'word'):g==='puzzle'?(Math.random()<.5?'switch':'puzzle'):g;
+
+/* ---------- sessions ---------- */
+function warmQs(){
+  const a=S.age.split('-')[0],pre=[`w${a}${LP()}:`,`n${a}:`];
+  return shuf(Object.keys(S.items).filter(id=>isDue(id)&&pre.some(p=>id.startsWith(p)))).slice(0,4);
+}
+function startSession(){
+  epoch++;playT0=Date.now();
+  const core=shuf(['word','number']),oth=shuf(['puzzle','heart','idea']);
+  const steps=[];const w=warmQs();
+  if(w.length)steps.push({type:'warm',ids:w});
+  steps.push({sk:variant(core[0])},{sk:variant(oth[0])},{sk:'calm'},{sk:variant(core[1])},{sk:variant(oth[1])},{type:'wrap'});
+  SES={steps,i:-1,seeds:0,played:[]};
+  nextStep();
+}
+function nextStep(){
+  epoch++;R={used:new Set(),force:null,lastWrong:false};
+  SES.i++;const st=SES.steps[SES.i];
+  if(!st||st.type==='wrap'||remainingMs()<=0)return wrap(remainingMs()<=0&&st&&st.type!=='wrap');
+  if(st.type==='warm'){
+    CUR={k:'warm',c:'#2a8fd6',sub:''};
+    let k=0;
+    runRound(()=>{const id=st.ids[k++];R.force=id;return id.startsWith('w')?qWord():(id.startsWith('n4')?qCount():qFact())},st.ids.length,nextStep);
+    return;
+  }
+  CUR={k:st.sk,c:GPOS[gardOf(st.sk)][0],sub:''};SES.played.push(st.sk);
+  GAMES[st.sk](nextStep);
+}
+function freePlay(sk){
+  epoch++;playT0=Date.now();SES=null;R={used:new Set(),force:null,lastWrong:false};
+  const gd=sk;sk=variant(sk);CUR={k:sk,c:GPOS[gd][0],sub:''};
+  GAMES[sk](()=>{addUsage();const t=T();CUR.sub='';frame(`<p class="big2">${esc(t.grows(GN(gd)))}</p><p class="prompt">${t.thanks}</p><button class="btn" id="nx">${t.back}</button>`);$('#nx').onclick=home});
+}
+let LASTWRAP=null;
+function wrap(early,redraw){
+  keyH=null;epoch++;
+  if(!redraw){
+    addUsage();
+    const s=SES||{seeds:0,played:[]};const n=s.played.length;
+    if(SES&&n>0)S.sessions++;save();
+    LASTWRAP={early,seeds:s.seeds,n,tk:pick(n?s.played:['calm'])};
+    SES=null;
+  }
+  VIEW='wrap';const t=T(),w=LASTWRAP,tk=t.teach[w.tk==='story'&&S.age==='4-6'?'rhyme':w.tk];
+  app.innerHTML=`<section class="play"><div class="card">
+   <h1 style="font-size:clamp(32px,5vw,48px)">${w.early&&remainingMs()<=0?t.rest:t.great}</h1>
+   <p class="prompt">${t.grew(w.seeds,w.n)}</p>
+   <div class="story"><b>${t.teachT}</b> ${esc(tk)}</div>
+   <p class="sub">${t.tomorrow}</p>
+   <button class="btn" id="nx">${t.seeIsle}</button></div></section>`;
+  $('#nx').onclick=home;if(!redraw)say((w.early&&remainingMs()<=0?t.rest:t.great)+' '+t.teachT+' '+tk);
+}
+
+/* ---------- grown-ups ---------- */
+function grown(){
+  epoch++;keyH=null;if(SES){addUsage();SES=null}
+  VIEW='gate';const t=T(),a=rnd(12,39),b=rnd(12,39);
+  app.innerHTML=`<section class="play"><div class="card gate"><h2 style="font-size:30px">${t.gateT}</h2><p>${t.gateQ(a,b)}</p><form class="row" id="gf" style="justify-content:center"><input id="ga" inputmode="numeric" aria-label="${t.ansAria}" autocomplete="off"><button class="btn">${t.open}</button></form><p class="sub" id="gm"></p><button class="btn alt" id="back">${t.back}</button></div></section>`;
+  $('#ga').focus();$('#back').onclick=home;
+  $('#gf').onsubmit=e=>{e.preventDefault();if(+$('#ga').value===a+b)parent();else $('#gm').textContent=t.gateNo};
+}
+function parent(){
+  VIEW='parent';chrome();const t=T();
+  const cnt=pre=>{const ks=Object.keys(S.items).filter(k=>k[0]===pre&&(pre==='n'||(S.lang==='de')===/^(w\d+d:|hd)/.test(k)));return{n:ks.length,m:ks.filter(k=>S.items[k].b>=3).length,d:ks.filter(isDue).length}};
+  const w=cnt('w'),n=cnt('n'),h=cnt('h');
+  const rows=[[GN('word'),t.lvl(S.lv.word),w.n,w.m,w.d],[GN('number'),t.lvl(S.lv.number),n.n,n.m,n.d],[GN('heart'),t.lvl(S.lv.heart),h.n,h.m,h.d],[GN('puzzle'),t.seq(S.lv.puzzle||'–',S.best||0),'','',''],[GN('idea'),t.ideaSeeds(S.xp.idea),'','',''],[GN('calm'),t.breaks(Math.round(S.xp.calm/3)),'','','']];
+  app.innerHTML=`<section class="play"><div class="card parent">
+   <h2>${t.pT}</h2>
+   <p>${t.pPriv}</p>
+   <h3>${t.players}</h3><div class="row seg" id="pl">${pids().map(id=>`<button data-p="${esc(id)}" class="${id===DB.cur?'on':''}">${esc(DB.profiles[id].name||'Pip')}</button>`).join('')}<button id="addp">+ ${t.addP}</button></div>
+   <div class="row" id="rmw">${pids().length>1?`<button class="stop" id="rmp">${t.remove}: ${esc(S.name||'Pip')}</button>`:''}</div>
+   <h3>${t.pLang}</h3><div class="row seg" id="lg"><button data-l="de" lang="de" class="${S.lang==='de'?'on':''}">Deutsch</button><button data-l="en" lang="en" class="${S.lang==='en'?'on':''}">English</button></div>
+   <p class="sub">${t.pLangS}</p>
+   <h3>${t.pAge}</h3><div class="row seg" id="ag">${['4-6','7-9','10-12'].map(x=>`<button data-a="${x}" class="${S.age===x?'on':''}">${x.replace('-','–')}</button>`).join('')}</div>
+   <p class="sub">${t.pAgeS}</p>
+   <h3>${t.pTime}</h3><div class="row seg" id="lm">${[5,10,15,20,30].map(x=>`<button data-m="${x}" class="${S.limit===x?'on':''}">${x} ${t.min}</button>`).join('')}</div>
+   <p class="sub">${t.pToday(Math.round(usedMs()/6e4))}</p>
+   <h3>${t.pVoice}</h3><div class="row seg" id="vc"><button data-v="1" class="${S.voice?'on':''}">${t.on}</button><button data-v="0" class="${S.voice?'':'on'}">${t.off}</button></div>
+   <h3>${t.sound}</h3><div class="row seg" id="sd"><button data-s="1" class="${S.sound?'on':''}">${t.on}</button><button data-s="0" class="${S.sound?'':'on'}">${t.off}</button></div>
+   <h3>${t.pProg}</h3><p class="sub">${t.pStats(S.sessions,S.seeds)}</p>${week(t)}
+   <div class="scroll"><table><thead><tr>${t.th.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+   <p class="sub">${t.pMast}</p>
+   ${S.ideas.length?`<h3>${t.pFav}</h3><p>${S.ideas.map(esc).join(' · ')}</p>`:''}
+   <h3>${t.pHow}</h3><ul class="why">${t.how.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <h3>${t.pReset}</h3><div class="row"><button class="btn alt" id="rs">${t.resetB}</button><span id="rsc"></span></div>
+   <div class="row"><button class="btn" id="back">${t.back}</button></div>
+  </div></section>`;
+  $('#lg').onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)};
+  $('#ag').onclick=e=>{const b=e.target.closest('[data-a]');if(b){setAge(b.dataset.a);parent()}};
+  $('#lm').onclick=e=>{const b=e.target.closest('[data-m]');if(b){S.limit=+b.dataset.m;save();parent()}};
+  $('#vc').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.voice=b.dataset.v==='1';save();parent()}};
+  $('#rs').onclick=()=>{$('#rsc').innerHTML=`${t.sure} <button class="btn" id="rsy" style="font-size:17px;min-height:44px;padding:8px 16px">${t.yes}</button>`;$('#rsy').onclick=()=>{const l=S.lang,nm=S.name,bd=S.buddy;DB.profiles[DB.cur]=fresh(nm,bd);DB.profiles[DB.cur].lang=l;useProfile(DB.cur);save();seedUI();home()}};
+  $('#back').onclick=home;
+  $('#sd').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.sound=b.dataset.s==='1';save();parent();snd('pop')}};
+  $('#pl').onclick=e=>{const b=e.target.closest('[data-p]');if(b){useProfile(b.dataset.p);save();seedUI();parent()}};
+  $('#addp').onclick=()=>newProfile(false);
+  const rm=$('#rmp');if(rm)rm.onclick=()=>{$('#rmw').innerHTML=`${esc(t.rmSure(S.name||'Pip'))} <button class="btn" id="rmy" style="font-size:17px;min-height:44px;padding:8px 16px">${t.remove}</button>`;$('#rmy').onclick=()=>{delete DB.profiles[DB.cur];useProfile(pids()[0]);save();seedUI();parent()}};
+}
+function week(t){
+  const d0=today(),days=[];for(let i=6;i>=0;i--){const d=d0-i,L=S.log[d]||{m:0,c:0,t:0};days.push([d,L])}
+  const mx=Math.max(S.limit,...days.map(([,L])=>L.m));
+  return`<p class="sub">${t.pWeek}</p><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:130px;max-width:520px">${days.map(([d,L])=>{const dt=new Date(d*864e5);const lab=dt.toLocaleDateString(S.lang==='de'?'de-DE':'en-US',{weekday:'short',timeZone:'UTC'});return`<div style="display:grid;gap:4px;justify-items:center;align-self:end"><span style="font-size:13px;font-weight:700">${Math.round(L.m)}</span><i style="display:block;width:100%;max-width:38px;height:${Math.max(3,L.m/mx*90)}px;background:var(--sea);border-radius:8px 8px 3px 3px"></i><span style="font-size:13px;color:var(--mut)">${esc(lab)}</span></div>`}).join('')}</div>`;
+}
+$('#grown').onclick=grown;
+$('#lang').onclick=()=>setLang(S.lang==='de'?'en':'de');
+$('#logo').onclick=()=>{if(SES)wrap(true);else home()};
+if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}}
+seedUI();if(pids().length>1)whoScreen();else home();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
