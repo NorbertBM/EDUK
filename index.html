@@ -114,6 +114,28 @@ ul.why{margin:0;padding-left:20px}ul.why li{margin:4px 0}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:16px;font-weight:700;transition:transform .3s,opacity .3s;opacity:0;pointer-events:none;max-width:90vw;text-align:center;z-index:5}
 #toast.on{transform:translate(-50%,0);opacity:1}
 .big2{font:600 clamp(28px,4vw,40px) Fredoka,sans-serif;margin:0}
+.card{position:relative;overflow:hidden}
+.pip{position:absolute;top:8px;right:10px;width:62px;height:70px;z-index:2}
+.pip svg{width:100%;height:100%;overflow:visible}
+.pip.hop{animation:hop .7s}.pip.tilt{animation:tilt .7s}
+@keyframes hop{25%{transform:translateY(-20px) rotate(-8deg)}50%{transform:translateY(0)}75%{transform:translateY(-8px)}}
+@keyframes tilt{30%{transform:rotate(-12deg)}70%{transform:rotate(9deg)}}
+.bub{position:absolute;right:66px;top:12px;background:var(--ink);color:var(--bg);font:700 15px Nunito,sans-serif;padding:5px 10px;border-radius:14px;white-space:nowrap;opacity:0;transform:scale(.6);transition:.2s}
+.bub.on{opacity:1;transform:scale(1);animation:fade 1.8s forwards}
+@keyframes fade{70%{opacity:1}100%{opacity:0}}
+.conf{position:absolute;left:50%;top:45%;width:10px;height:14px;border-radius:3px;animation:conf 1s ease-out forwards;pointer-events:none;z-index:3}
+@keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.sil{font-size:clamp(90px,18vw,130px);filter:brightness(0);opacity:.55;line-height:1}
+.reveal{font-size:clamp(100px,20vw,140px);line-height:1;animation:pop .8s}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;width:100%;max-width:640px}
+.choice button{border:5px solid var(--c);background:var(--bg);border-radius:28px;padding:18px;font:600 26px Fredoka,sans-serif;transition:transform .15s}
+.choice button:hover{transform:scale(1.04)}
+.choice svg{width:120px;height:120px;display:block;margin:0 auto 6px}
+.cnt{font-size:42px;background:none;border:0;position:relative;min-width:56px;min-height:56px;padding:0}
+.cnt b{position:absolute;top:-2px;right:-2px;background:var(--coral);color:#fff;border-radius:50%;width:26px;height:26px;font:800 15px/26px Nunito,sans-serif;animation:pop .3s}
+.isle .fr{transform-box:fill-box;transform-origin:center;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -213,7 +235,7 @@ en:{
  pVoice:'Read prompts aloud',on:'On',off:'Off',pProg:'Progress',pStats:(a,b)=>`${a} adventures finished · ${b} seeds`,
  th:['Garden','Difficulty now','Items practised','Mastered','Due for review'],lvl:a=>`Level ${a} of 3`,seq:(a,b)=>`Sequence of ${a} (best ${b})`,ideaSeeds:a=>`${a} idea seeds`,breaks:a=>`${a} breathing breaks`,
  pMast:'Mastered means answered correctly on 3 or more spaced reviews.',pFav:'Favourite ideas',pHow:'How EDUK teaches',
- how:['<b>Retrieval practice:</b> children produce answers instead of watching.','<b>Spaced review:</b> items return after 1, 3, 7, 14 and 30 days.','<b>Adaptive difficulty:</b> each skill steps up or down to keep success near 80–85%.','<b>Interleaving:</b> each adventure mixes skills.','<b>Effort and strategy praise:</b> never "you’re so smart"; mistakes get the answer and a tip.','<b>Short sessions:</b> a daily limit you set, with a calm ending.','<b>Play together:</b> every adventure ends with something to teach a grown-up.'],
+ how:['<b>Retrieval practice:</b> children produce answers instead of watching.','<b>Spaced review:</b> items return after 1, 3, 7, 14 and 30 days.','<b>Adaptive difficulty:</b> each skill steps up or down to keep success near 80–85%.','<b>Interleaving:</b> each adventure mixes skills.','<b>Effort and strategy praise:</b> never "you’re so smart"; mistakes get the answer and a tip.','<b>Short sessions:</b> a daily limit you set, with a calm ending.','<b>Play together:</b> every adventure ends with something to teach a grown-up.','<b>Choice and story:</b> children choose their next game and help Pip find lost friends. Research links choice and a story goal to more motivation and learning.'],
  pReset:'Reset',resetB:'Reset all progress',sure:'Are you sure?',yes:'Yes, reset',loading:'Loading EDUK island…',
  whoT:'Who is playing?',newP:'New player',nameL:'First name or nickname (stays on this device)',pickBuddy:'Pick a colour for Pip',cont:'Continue',switchP:'Switch player',hi:n=>`Hi, ${n}!`,
  players:'Players',addP:'Add player',remove:'Remove',rmSure:n=>`Remove ${n} and all their progress?`,
@@ -224,7 +246,11 @@ en:{
  swC:'Colour game: match the COLOUR',swS:'Shape game: match the SHAPE',sw3:'Thick border? Match the SHAPE. No border? Match the COLOUR.',swNew:'New rule!',go:'Go!',
  swYes:['Yes!','Right!','Great switching!'],swHC:'In the colour game, the colour decides.',swHS:'In the shape game, the shape decides.',
  swEnd:(c,n)=>`You sorted ${c} of ${n} cards correctly.`,swTip:'Switching rules trains your brain to stay flexible.',swSub:(a,b)=>`Card ${a} of ${b}`,
- swNames:['red circle','blue star','red star','blue circle']
+ swNames:['red circle','blue star','red star','blue circle'],
+ questT:'One of Pip’s friends is lost!',questX:n=>`Play today’s games${n?`, ${n},`:''} to find them. Who could it be?`,letsGo:'Let’s find them!',
+ foundT:f=>`You found ${f[1]}!`,moves:f=>`${f[1]} moves to your island.`,allFr:'You found all of Pip’s friends! Pip is so happy.',
+ friendsN:n=>`Island friends: ${n} of 20`,chooseT:'What do you want to play next?',countTap:'Tap each one to count it!',
+ cheerS:['Yay!','Wow!','Super!','Hooray!','Great!'],tryS:['You can do it!','Let’s try!','Almost!']
 },
 de:{
  grown:'Erwachsene',langBtn:'English',seedsT:'Deine gesammelten Samen',home:'EDUK Startseite',
@@ -272,7 +298,7 @@ de:{
  pVoice:'Aufgaben vorlesen',on:'An',off:'Aus',pProg:'Fortschritt',pStats:(a,b)=>`${a} Abenteuer abgeschlossen · ${b} Samen`,
  th:['Garten','Aktuelle Stufe','Geübte Aufgaben','Sicher gekonnt','Zur Wiederholung fällig'],lvl:a=>`Stufe ${a} von 3`,seq:(a,b)=>`Folge mit ${a} (Bestwert ${b})`,ideaSeeds:a=>`${a} Ideen-Samen`,breaks:a=>`${a} Atempausen`,
  pMast:'Sicher gekonnt heißt: bei 3 oder mehr verteilten Wiederholungen richtig beantwortet.',pFav:'Lieblingsideen',pHow:'So lernt man mit EDUK',
- how:['<b>Abrufen üben:</b> Kinder geben selbst Antworten, statt nur zuzuschauen.','<b>Verteilte Wiederholung:</b> Aufgaben kommen nach 1, 3, 7, 14 und 30 Tagen wieder.','<b>Anpassbare Schwierigkeit:</b> Jede Fähigkeit wird leichter oder schwerer, damit etwa 80–85 % gelingen.','<b>Gemischtes Üben:</b> Jedes Abenteuer mischt verschiedene Fähigkeiten.','<b>Lob für Anstrengung und Strategie:</b> nie „du bist so schlau“; bei Fehlern gibt es die Lösung und einen Tipp.','<b>Kurze Einheiten:</b> ein tägliches Limit, das Sie festlegen, mit einem ruhigen Abschluss.','<b>Gemeinsam spielen:</b> Jedes Abenteuer endet mit etwas, das das Kind einem Erwachsenen beibringt.'],
+ how:['<b>Abrufen üben:</b> Kinder geben selbst Antworten, statt nur zuzuschauen.','<b>Verteilte Wiederholung:</b> Aufgaben kommen nach 1, 3, 7, 14 und 30 Tagen wieder.','<b>Anpassbare Schwierigkeit:</b> Jede Fähigkeit wird leichter oder schwerer, damit etwa 80–85 % gelingen.','<b>Gemischtes Üben:</b> Jedes Abenteuer mischt verschiedene Fähigkeiten.','<b>Lob für Anstrengung und Strategie:</b> nie „du bist so schlau“; bei Fehlern gibt es die Lösung und einen Tipp.','<b>Kurze Einheiten:</b> ein tägliches Limit, das Sie festlegen, mit einem ruhigen Abschluss.','<b>Gemeinsam spielen:</b> Jedes Abenteuer endet mit etwas, das das Kind einem Erwachsenen beibringt.','<b>Wahl und Geschichte:</b> Kinder wählen ihr nächstes Spiel und helfen Pip, verlorene Freunde zu finden. Forschung verbindet Wahlmöglichkeiten und ein Story-Ziel mit mehr Motivation und Lernerfolg.'],
  pReset:'Zurücksetzen',resetB:'Gesamten Fortschritt zurücksetzen',sure:'Sind Sie sicher?',yes:'Ja, zurücksetzen',loading:'EDUK-Insel wird geladen …',
  whoT:'Wer spielt?',newP:'Neues Kind',nameL:'Vorname oder Spitzname (bleibt auf diesem Gerät)',pickBuddy:'Wähle eine Farbe für Pip',cont:'Weiter',switchP:'Kind wechseln',hi:n=>`Hallo, ${n}!`,
  players:'Kinder',addP:'Kind hinzufügen',remove:'Entfernen',rmSure:n=>`${n} und den ganzen Fortschritt entfernen?`,
@@ -283,7 +309,11 @@ de:{
  swC:'Farbenspiel: Sortiere nach FARBE',swS:'Formenspiel: Sortiere nach FORM',sw3:'Dicker Rand? Nach FORM sortieren. Kein Rand? Nach FARBE sortieren.',swNew:'Neue Regel!',go:'Los!',
  swYes:['Ja!','Richtig!','Super umgeschaltet!'],swHC:'Im Farbenspiel entscheidet die Farbe.',swHS:'Im Formenspiel entscheidet die Form.',
  swEnd:(c,n)=>`Du hast ${c} von ${n} Karten richtig sortiert.`,swTip:'Regeln wechseln trainiert dein Gehirn, flexibel zu bleiben.',swSub:(a,b)=>`Karte ${a} von ${b}`,
- swNames:['roter Kreis','blauer Stern','roter Stern','blauer Kreis']
+ swNames:['roter Kreis','blauer Stern','roter Stern','blauer Kreis'],
+ questT:'Ein Tierfreund von Pip hat sich verlaufen!',questX:n=>`Spiel die heutigen Spiele${n?`, ${n},`:''} um das Tier zu finden. Wer könnte das sein?`,letsGo:'Los, suchen wir!',
+ foundT:f=>`Du hast ${f[2]} gefunden!`,moves:f=>`${f[3]} zieht auf deine Insel.`,allFr:'Du hast alle Freunde von Pip gefunden! Pip freut sich riesig.',
+ friendsN:n=>`Inselfreunde: ${n} von 20`,chooseT:'Was möchtest du als Nächstes spielen?',countTap:'Tippe jedes an, um es zu zählen!',
+ cheerS:['Juhu!','Wow!','Super!','Hurra!','Toll!'],tryS:['Du schaffst das!','Probier mal!','Fast!']
 }};
 const T=()=>STR[S.lang];
 const GN=k=>T().g[k][0],GG=k=>T().g[k][1];
@@ -345,6 +375,8 @@ de:{'7-9':[
 ['2','Der Nachthimmel','Jades Opa zeigte auf einen hellen Punkt, der nicht funkelte. „Das ist kein Stern“, sagte er, „das ist Jupiter.“ Er erklärte, dass Planeten ruhig leuchten, weil sie Sonnenlicht zurückwerfen, während Sterne funkeln, weil ihr Licht durch bewegte Luft fällt. Jade beschloss, eine Woche lang jeden Abend den Himmel zu beobachten.',[['Woran erkannten sie, dass der Punkt ein Planet war?','Er funkelte nicht','Er war rot','Er bewegte sich schnell'],['Warum leuchten Planeten?','Sie werfen Sonnenlicht zurück','Sie brennen wie Feuer','Sie haben Lampen'],['Was zeigt Jades Plan über sie?','Sie ist neugierig','Sie hat Angst im Dunkeln','Sie langweilt sich']]],
 ['3','Der neue Mitschüler','Als Tomás aus Spanien in unsere Klasse kam, sprach er kaum Deutsch. Beim Mittagessen saß er allein und las eine Fußballzeitschrift. Priya bemerkte es und fragte ihn, welchen Verein er mag. Sie konnten nicht viel sagen, aber sie malten sich lachend Vereinswappen auf Servietten. Am Freitag saßen schon drei weitere Kinder an ihrem Tisch.',[['Warum saß Tomás zuerst allein?','Er war neu und sprach kaum Deutsch','Er mochte das Essen nicht','Er hatte Ärger'],['Wie verständigten sich Priya und Tomás?','Durch Malen','Durch Nachrichten','Durch Singen'],['Was ist die Hauptaussage?','Kleine freundliche Taten beziehen andere ein','Fußball ist der beste Sport','Die Mittagspause ist zu kurz']]],
 ['4','Sparen','Leo wünschte sich ein Fahrrad für 120 Euro. Er verdiente 10 Euro pro Woche, indem er mit dem Hund der Nachbarin Gassi ging. Manchmal wollte er das Geld für Süßigkeiten ausgeben, aber er hängte ein Bild vom Fahrrad an seine Wand, um sich zu erinnern. Nach zwölf Wochen hatte er genug.',[['Wie viel verdiente Leo pro Woche?','10 Euro','12 Euro','120 Euro'],['Warum hängte er das Bild auf?','Um sich an sein Ziel zu erinnern','Zur Dekoration','Um das Rad zu verkaufen'],['Welche Fähigkeit zeigte Leo?','Geduld und Planung','Schnelligkeit','Glück']]]]}};
+const FRIENDS=[['🐰','Bunny','den Hasen','Der Hase'],['🦊','Fox','den Fuchs','Der Fuchs'],['🦉','Owl','die Eule','Die Eule'],['🐢','Turtle','die Schildkröte','Die Schildkröte'],['🦔','Hedgehog','den Igel','Der Igel'],['🐿️','Squirrel','das Eichhörnchen','Das Eichhörnchen'],['🦆','Duck','die Ente','Die Ente'],['🐸','Frog','den Frosch','Der Frosch'],['🐼','Panda','den Panda','Der Panda'],['🐨','Koala','den Koala','Der Koala'],['🐧','Penguin','den Pinguin','Der Pinguin'],['🦌','Deer','das Reh','Das Reh'],['🐞','Ladybird','den Marienkäfer','Der Marienkäfer'],['🦁','Lion','den Löwen','Der Löwe'],['🦒','Giraffe','die Giraffe','Die Giraffe'],['🐘','Elephant','den Elefanten','Der Elefant'],['🐒','Monkey','den Affen','Der Affe'],['🦜','Parrot','den Papagei','Der Papagei'],['🐬','Dolphin','den Delfin','Der Delfin'],['🦄','Unicorn','das Einhorn','Das Einhorn']];
+const FSPOT=[[290,255],[510,255],[300,335],[500,335],[125,290],[675,290],[275,165],[525,165],[295,430],[505,430],[338,208],[462,208],[232,300],[568,300],[150,445],[650,445],[115,215],[690,215],[355,370],[445,370]];
 const REW=[[25,'boat'],[60,'lighthouse'],[120,'rainbow'],[200,'balloon'],[300,'whale']];
 const POOL={'4-6':['happy','sad','angry','scared','surprised','worried'],'7-9':['happy','sad','angry','scared','worried','embarrassed','frustrated','proud','lonely','disappointed'],'10-12':['hurt','stressed','disappointed','guilty','nervous','angry','happy and jealous','proud','lonely','embarrassed','frustrated','worried']};
 const CL=()=>C[S.lang];
@@ -358,7 +390,7 @@ const MAXLV={word:3,number:3,heart:3};
 function adapt(sk,ok){
   const h=S.hist[sk];h.push(ok?1:0);if(h.length>6)h.shift();
   const right=h.reduce((a,b)=>a+b,0),wrong=h.length-right;
-  if(h.length>=6&&right>=5&&S.lv[sk]<MAXLV[sk]){S.lv[sk]++;S.hist[sk]=[];toast(T().up);snd('up');return}
+  if(S.lv[sk]<MAXLV[sk]&&((h.length>=4&&h.slice(-4).every(x=>x))||(h.length>=6&&right>=5))){S.lv[sk]++;S.hist[sk]=[];toast(T().up);snd('up');return}
   if(wrong>=3&&S.lv[sk]>1){S.lv[sk]--;S.hist[sk]=[];toast(T().down)}
 }
 let R={used:new Set(),force:null,lastWrong:false};
@@ -479,6 +511,7 @@ function chrome(){
   $('#grown').textContent=t.grown;$('#lang').textContent=t.langBtn;$('#lang').setAttribute('lang',S.lang==='de'?'en':'de');
   $('#seeds').title=t.seedsT;$('#logo').setAttribute('aria-label',t.home);
 }
+const stg=x=>[4,10,18,30].filter(v=>x>=v).length;
 function plant(x,y,st,col){
   const h=22+st*16,top=y-h;let s=`<path d="M${x} ${y} Q${x-4} ${y-h/2} ${x} ${top}" stroke="#2f7d32" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   s+=`<ellipse cx="${x-11}" cy="${y-h*.45}" rx="11" ry="5" fill="#4caf50" transform="rotate(-30 ${x-11} ${y-h*.45})"/><ellipse cx="${x+11}" cy="${y-h*.6}" rx="11" ry="5" fill="#4caf50" transform="rotate(30 ${x+11} ${y-h*.6})"/>`;
@@ -498,10 +531,10 @@ function rewSea(){let s='';
   if(has('lighthouse'))s+=`<g transform="translate(42 470)"><path d="M-12 0 L-8 -70 H8 L12 0 Z" fill="#fff"/><path d="M-11 -18 H11 M-9.5 -45 H9.5" stroke="#e53935" stroke-width="9"/><rect x="-10" y="-84" width="20" height="14" fill="#ffd34d"/><path d="M-12 -84 L0 -96 L12 -84 Z" fill="#e53935"/></g>`;
   if(has('whale'))s+=`<g transform="translate(700 470)"><path d="M-40 0 Q-30 -30 10 -24 Q36 -20 40 0 Z" fill="#5c6bc0"/><path d="M40 -6 L58 -18 L54 2 Z" fill="#5c6bc0"/><circle cx="-18" cy="-12" r="3" fill="#fff"/><path d="M-5 -26 Q-10 -44 -18 -40 M-5 -26 Q0 -46 8 -42" stroke="#bbdefb" stroke-width="3" fill="none"/></g>`;
   return s}
-function bflies(){return Object.entries(GPOS).filter(([k])=>Math.floor((S.xp[k]||0)/10)>=3).map(([k,[c,x,y]])=>`<g transform="translate(${x+52} ${y-58})"><ellipse cx="-6" cy="0" rx="7" ry="10" fill="${c}" opacity=".85"/><ellipse cx="6" cy="0" rx="7" ry="10" fill="${c}" opacity=".85"/><rect x="-1.5" y="-8" width="3" height="16" rx="1.5" fill="#1d2a3a"/></g>`).join('')}
+function bflies(){return Object.entries(GPOS).filter(([k])=>stg(S.xp[k]||0)>=3).map(([k,[c,x,y]])=>`<g transform="translate(${x+52} ${y-58})"><ellipse cx="-6" cy="0" rx="7" ry="10" fill="${c}" opacity=".85"/><ellipse cx="6" cy="0" rx="7" ry="10" fill="${c}" opacity=".85"/><rect x="-1.5" y="-8" width="3" height="16" rx="1.5" fill="#1d2a3a"/></g>`).join('')}
 function island(){
   const t=T();
-  const g=Object.entries(GPOS).map(([k,[col,x,y]])=>{const st=Math.min(4,Math.floor((S.xp[k]||0)/10));
+  const g=Object.entries(GPOS).map(([k,[col,x,y]])=>{const st=stg(S.xp[k]||0);
     return`<g class="gd" data-g="${k}" role="button" tabindex="0" aria-label="${esc(t.playAria(GN(k),GG(k)))}"><ellipse class="soil" cx="${x}" cy="${y}" rx="72" ry="24" fill="#8a5a3b"/><ellipse cx="${x}" cy="${y-4}" rx="62" ry="15" fill="#a06b46"/>${plant(x,y-4,st,col)}<text x="${x}" y="${y+46}" text-anchor="middle">${esc(GN(k))}</text></g>`}).join('');
   const waves=[[90,70],[700,60],[60,440],[720,450],[330,30],[520,465]].map(([x,y])=>`<path d="M${x} ${y} q12 -10 24 0 t24 0" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('');
   return`<svg class="isle" viewBox="0 0 800 500" role="img" aria-label="${esc(t.isleAria)}">
@@ -510,7 +543,7 @@ function island(){
   <path d="M55 275 C50 135 215 70 400 78 C600 70 765 140 752 275 C762 405 600 478 400 470 C205 478 45 410 55 275Z" fill="#f2d49b"/>
   <path d="M90 275 C88 160 230 105 400 112 C585 105 722 165 715 275 C722 380 585 440 400 434 C228 440 92 385 90 275Z" fill="#8ccf6e"/>
   <g transform="translate(400 282)"><ellipse cx="0" cy="22" rx="30" ry="6" fill="#000" opacity=".12"/><path d="M-26 18 C-30 -10 -16 -30 0 -30 C16 -30 30 -10 26 18 Z" fill="${esc(S.buddy||BUDDY[0])}"/><circle cx="-9" cy="-8" r="6" fill="#fff"/><circle cx="9" cy="-8" r="6" fill="#fff"/><circle cx="-8" cy="-7" r="3" fill="#1d2a3a"/><circle cx="10" cy="-7" r="3" fill="#1d2a3a"/><path d="M-8 5 Q0 12 8 5" stroke="#1d2a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M0 -30 Q4 -42 12 -40" stroke="#2f7d32" stroke-width="3" fill="none"/><ellipse cx="13" cy="-41" rx="6" ry="3" fill="#4caf50"/></g>
-  ${g}${bflies()}${rewSea()}</svg>`;
+  ${g}${bflies()}${rewSea()}${FRIENDS.slice(0,S.friends||0).map((f,i)=>`<text class="fr" x="${FSPOT[i][0]}" y="${FSPOT[i][1]}" text-anchor="middle" style="font-size:40px;stroke:none;animation-delay:${(i%5)*.4}s">${f[0]}</text>`).join('')}</svg>`;
 }
 function home(){
   epoch++;keyH=null;SES=null;addUsage();VIEW='home';chrome();
@@ -522,7 +555,7 @@ function home(){
    ${rem?`<button class="btn" id="go">${t.start}</button>`:''}</div>
    ${rem?'':`<div class="rest"><p class="big2">${t.doneT}</p><p>${t.doneX}</p></div>`}
    ${island()}
-   <p class="note">${rem?t.tapHint:''}${t.minsLeft(Math.max(0,Math.round(remainingMs()/6e4)),S.limit)} ${(()=>{const r=REW.find(([k])=>S.seeds<k);return r?t.nextSur(r[0]):t.allSur})()}</p>
+   <p class="note">${rem?t.tapHint:''}${t.minsLeft(Math.max(0,Math.round(remainingMs()/6e4)),S.limit)} ${(()=>{const r=REW.find(([k])=>S.seeds<k);return r?t.nextSur(r[0]):t.allSur})()} ${t.friendsN(S.friends||0)}.</p>
   </section>`;
   if($('#sw'))$('#sw').onclick=whoScreen;
   if(rem){$('#go').onclick=startSession;
@@ -558,18 +591,26 @@ function ageScreen(){
   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{setAge(b.dataset.a);home()});
   $('#lg').onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)};
 }
-function setAge(a){if(S.age!==a){S.age=a;S.lv=LV0();S.hist={word:[],number:[],heart:[]};S.voice=a==='4-6'}save()}
+function setAge(a){if(S.age!==a){S.age=a;S.lv=LV0();if(a==='4-6'){S.lv.word=2;S.lv.number=2}S.hist={word:[],number:[],heart:[]};S.voice=a==='4-6'}save()}
 function setLang(l){
   if(l!==S.lang){S.lang=l;S.lv.word=1;S.lv.heart=1;S.hist.word=[];S.hist.heart=[];save()}
   chrome();
   if(VIEW==='age')ageScreen();else if(VIEW==='parent')parent();else if(SES||VIEW==='play'){if(SES)wrap(true);else home()}else if(VIEW==='wrap')wrap(false,true);else home();
 }
 
+function pipSvg(){return`<div class="pip" id="pip" aria-hidden="true"><svg viewBox="-32 -46 64 72"><path d="M-26 18 C-30 -10 -16 -30 0 -30 C16 -30 30 -10 26 18 Z" fill="${esc(S.buddy||BUDDY[0])}"/><circle cx="-9" cy="-8" r="6" fill="#fff"/><circle cx="9" cy="-8" r="6" fill="#fff"/><circle cx="-8" cy="-7" r="3" fill="#1d2a3a"/><circle cx="10" cy="-7" r="3" fill="#1d2a3a"/><path class="mouth" d="M-8 5 Q0 12 8 5" stroke="#1d2a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M0 -30 Q4 -42 12 -40" stroke="#2f7d32" stroke-width="3" fill="none"/><ellipse cx="13" cy="-41" rx="6" ry="3" fill="#4caf50"/></svg><span class="bub" id="bub"></span></div>`}
+function react(ok){
+  const p=$('#pip');if(!p)return;const t=T();
+  p.classList.remove('hop','tilt');void p.offsetWidth;p.classList.add(ok?'hop':'tilt');
+  const b=$('#bub');if(b){b.textContent=pick(ok?t.cheerS:t.tryS);b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
+  if(ok){const c=app.querySelector('.card');if(!c)return;const cols=['#ff6b4a','#f4b400','#3fa34d','#2a9fd6','#8e5bd6','#e8457a'];
+    for(let i=0;i<22;i++){const d=document.createElement('i');d.className='conf';d.style.background=cols[i%6];d.style.setProperty('--x',(Math.random()*360-180).toFixed(0)+'px');d.style.setProperty('--y',(Math.random()*-220-40).toFixed(0)+'px');d.style.setProperty('--r',(Math.random()*720-360).toFixed(0)+'deg');c.appendChild(d);setTimeout(()=>d.remove(),1100)}}
+}
 function frame(html){
   VIEW='play';const t=T();
   const dots=SES?`<div class="dots" aria-label="${t.stepAria(SES.i+1,SES.steps.length)}">${SES.steps.map((_,i)=>`<b class="${i<SES.i?'done':i===SES.i?'on':''}"></b>`).join('')}</div>`:'<div class="dots"></div>';
   const title=CUR.k==='warm'?t.warm:GG(CUR.k);
-  app.innerHTML=`<section class="play"><div class="bar"><span class="chip"><i style="background:${CUR.c}"></i>${esc(title)}</span>${dots}<button class="stop" id="stop">${t.stop}</button></div><div class="card">${CUR.sub?`<p class="sub">${esc(CUR.sub)}</p>`:''}${html}</div></section>`;
+  app.innerHTML=`<section class="play"><div class="bar"><span class="chip"><i style="background:${CUR.c}"></i>${esc(title)}</span>${dots}<button class="stop" id="stop">${t.stop}</button></div><div class="card">${pipSvg()}${CUR.sub?`<p class="sub">${esc(CUR.sub)}</p>`:''}${html}</div></section>`;
   $('#stop').onclick=()=>{keyH=null;if(SES){epoch++;wrap(true)}else home()};
 }
 
@@ -589,14 +630,15 @@ function onAns(q,ok){
 function showQ(q,cb){
   keyH=null;const t=T();
   const sayT=q.say||q.prompt;
-  frame(`<div class="qhead">${q.pic?`<div class="pic" aria-hidden="true">${q.pic}</div>`:''}${q.stars?`<div class="stars" aria-label="${t.countAria}">${[...q.stars].join(' ')}</div>`:''}${q.story?`<p class="story">${esc(q.story)}</p>`:''}<p class="prompt">${q.prompt}</p>${spk((q.story?q.story+' ':'')+strip(sayT))}</div><div id="ans" style="width:100%;display:grid;justify-items:center;gap:16px"></div><div id="fb" class="fb" aria-live="polite"></div>`);
+  frame(`<div class="qhead">${q.pic?`<div class="pic" aria-hidden="true">${q.pic}</div>`:''}${q.stars?`<p class="sub">${t.countTap}</p><div class="stars" id="cnt" aria-label="${t.countAria}">${[...q.stars].map((x,i)=>`<button class="cnt" data-c="${i}">${x}</button>`).join('')}</div>`:''}${q.story?`<p class="story">${esc(q.story)}</p>`:''}<p class="prompt">${q.prompt}</p>${spk((q.story?q.story+' ':'')+strip(sayT))}</div><div id="ans" style="width:100%;display:grid;justify-items:center;gap:16px"></div><div id="fb" class="fb" aria-live="polite"></div>`);
   say((q.story?q.story+' ':'')+sayT);
   const A=$('#ans');let done=false;
+  if(q.stars){let n=0;$('#cnt').onclick=e=>{const b=e.target.closest('.cnt');if(!b||b.querySelector('b'))return;n++;b.insertAdjacentHTML('beforeend',`<b>${n}</b>`);say(String(n),true);snd('tap')}}
   const finish=(ok,ansText)=>{
     if(done)return;done=true;keyH=null;
     const m=onAns(q,ok),fb=$('#fb');
     const shown=ansText||(q.fmtAns?q.fmtAns(q.ans):q.ans);
-    fb.className='fb '+(ok?'good':'nope');snd(ok?'good':'bad');
+    fb.className='fb '+(ok?'good':'nope');snd(ok?'good':'bad');react(ok);
     fb.innerHTML=`<p>${ok?esc(m):`<b>${pick(t.notyet)}</b> ${t.ansIs} <b>${esc(shown)}</b>. ${esc(q.hint||'')}`}</p><button class="btn" id="nx">${t.next}</button>`;
     say(ok?m:t.sayNo+' '+shown+'. '+(q.hint||''));
     const nx=$('#nx');nx.focus();nx.onclick=()=>cb(ok);
@@ -634,8 +676,9 @@ function showQ(q,cb){
 }
 
 /* ---------- games ---------- */
-function gWord(done){runRound(()=>qWord(),6,done)}
-function gNumber(done){runRound(i=>qNumber(i),6,done)}
+const RN=()=>S.age==='4-6'?5:6;
+function gWord(done){runRound(()=>qWord(),RN(),done)}
+function gNumber(done){runRound(i=>qNumber(i),RN(),done)}
 function gHeart(done){
   const t=T(),fn=FN[S.lang],pool=POOL[S.age],you=S.age==='10-12';
   const list=CL().H[S.age].map(([n,s,f,k,b1,b2,tip])=>({id:`h${LP()}${S.age.split('-')[0]}:${n}`,s,f,k,b:[b1,b2],tip}));
@@ -671,7 +714,7 @@ function gPuzzle(done){
       const end=ok=>{
         bs.forEach(b=>b.disabled=true);
         const fb=$('#fb');
-        if(ok){const m=fails?t.comeback:pick(t.praise);gain('puzzle',1+(L>(S.best||0)?1:0));S.best=Math.max(S.best||0,L);L=Math.min(9,L+1);fails=0;
+        react(ok);if(ok){const m=fails?t.comeback:pick(t.praise);gain('puzzle',1+(L>(S.best||0)?1:0));S.best=Math.max(S.best||0,L);L=Math.min(9,L+1);fails=0;
           fb.className='fb good';fb.innerHTML=`<p>${esc(m)} ${t.nextHas(L)}</p><button class="btn" id="nx">${t.next}</button>`;say(m)}
         else{fails++;if(fails>=2){L=Math.max(2,L-1);fails=0}
           fb.className='fb nope';fb.innerHTML=`<p>${t.pzNo}</p>`;say(t.sayPzNo);
@@ -729,7 +772,7 @@ function gStory(done){
     CUR.k='rhyme';
     const list=RHY[S.lang].map(([w,p,r,rp,d1,p1,d2,p2])=>({id:`r4${LP()}:${w}`,w,p,r,rp,d:[[d1,p1],[d2,p2]]}));
     runRound(()=>{const it=pickLv(list,9);const opts=shuf([[it.r,it.rp],...it.d]);
-      return{id:it.id,sk:'word',noAdapt:true,kind:'mc',pic:it.p,prompt:t.rhymeQ(it.w),opts:opts.map(o=>o[0]),fmt:o=>{const f=opts.find(x=>x[0]===o);return`<span class="em" aria-hidden="true">${f[1]}</span>${esc(o)}`},ans:it.r,hint:t.rhymeH(it.w,it.r)}},6,done);
+      return{id:it.id,sk:'word',noAdapt:true,kind:'mc',pic:it.p,prompt:t.rhymeQ(it.w),opts:opts.map(o=>o[0]),fmt:o=>{const f=opts.find(x=>x[0]===o);return`<span class="em" aria-hidden="true">${f[1]}</span>${esc(o)}`},ans:it.r,hint:t.rhymeH(it.w,it.r)}},RN(),done);
     return;
   }
   const list=STORY[S.lang][S.age].map(([n,ti,tx,qs])=>({id:`st${S.age.split('-')[0]}${LP()}:${n}`,ti,tx,qs}));
@@ -769,7 +812,7 @@ function gSwitch(done){
       frame(`<p class="prompt" id="rl">${esc(ruleText(rule))}</p><div style="width:min(150px,36vw);height:min(150px,36vw)" aria-label="${esc(t.swNames[red?2:3])}">${shape(cc,cs,border)}</div>
       <div class="opts" style="grid-template-columns:1fr 1fr;max-width:420px"><button class="opt" data-b="0" aria-label="${esc(t.swNames[0])}" style="height:130px">${shape(RED,CIR)}</button><button class="opt" data-b="1" aria-label="${esc(t.swNames[1])}" style="height:130px">${shape(BLUE,STAR)}</button></div><div id="fb" class="fb" aria-live="polite"></div>`);
       app.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||b.dataset.done)return;app.querySelectorAll('[data-b]').forEach(x=>x.dataset.done=1);
-        const ok=+b.dataset.b===ans;b.classList.add(ok?'right':'wrong');snd(ok?'good':'bad');logDay(L=>{L.t++;if(ok)L.c++});
+        const ok=+b.dataset.b===ans;b.classList.add(ok?'right':'wrong');snd(ok?'good':'bad');react(ok);logDay(L=>{L.t++;if(ok)L.c++});
         const fb=$('#fb');fb.className='fb '+(ok?'good':'nope');
         if(ok){right++;fb.innerHTML=`<p>${esc(pick(t.swYes))}</p>`;i++;later(card,700)}
         else{errs++;app.querySelectorAll('[data-b]')[ans].classList.add('right');fb.innerHTML=`<p>${esc(rule==='c'?t.swHC:t.swHS)}</p><button class="btn" id="nx">${t.next}</button>`;i++;$('#nx').onclick=card;$('#nx').focus()}
@@ -788,19 +831,37 @@ function warmQs(){
   const a=S.age.split('-')[0],pre=[`w${a}${LP()}:`,`n${a}:`];
   return shuf(Object.keys(S.items).filter(id=>isDue(id)&&pre.some(p=>id.startsWith(p)))).slice(0,4);
 }
+function quest(){
+  const t=T(),f=FRIENDS[Math.min(S.friends||0,19)];CUR={k:'warm',c:'#2a8fd6',sub:''};
+  if((S.friends||0)>=20){nextStep();return}
+  VIEW='play';
+  app.innerHTML=`<section class="play"><div class="card">${pipSvg()}<h1 style="font-size:clamp(30px,5vw,44px)">${t.questT}</h1><div class="sil" aria-hidden="true">${f[0]}</div><p class="prompt">${esc(t.questX(S.name))}</p><button class="btn" id="nx">${t.letsGo}</button></div></section>`;
+  say(t.questT+' '+t.questX(S.name));$('#nx').onclick=nextStep;$('#nx').focus();
+}
+function chooseScreen(st){
+  const t=T();VIEW='play';
+  const dots=`<div class="dots">${SES.steps.map((_,i)=>`<b class="${i<SES.i?'done':i===SES.i?'on':''}"></b>`).join('')}</div>`;
+  app.innerHTML=`<section class="play"><div class="bar"><span class="chip"></span>${dots}<button class="stop" id="stop">${t.stop}</button></div><div class="card">${pipSvg()}<h1 style="font-size:clamp(28px,4.5vw,40px)">${t.chooseT}</h1><div class="choice">${st.opts.map((k,i)=>{const g=gardOf(k),col=GPOS[g][0];const nm=k==='story'&&S.age==='4-6'?GG('rhyme'):GG(k);return`<button data-i="${i}" style="--c:${col}"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="100" rx="46" ry="14" fill="#8a5a3b"/>${plant(60,98,3,col)}</svg>${esc(nm)}<span class="sub" style="display:block">${esc(GN(g))}</span></button>`}).join('')}</div></div></section>`;
+  say(t.chooseT+' '+st.opts.map(k=>k==='story'&&S.age==='4-6'?GG('rhyme'):GG(k)).join(', '));
+  $('#stop').onclick=()=>{epoch++;wrap(true)};
+  app.querySelector('.choice').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,k=st.opts[i],o=st.opts[1-i];
+    if(st.keep)SES.kept=o;if(st.left)SES.left=o;snd('pop');SES.steps[SES.i]={sk:k};SES.i--;nextStep()};
+}
 function startSession(){
   epoch++;playT0=Date.now();
   const core=shuf(['word','number']),oth=shuf(['puzzle','heart','idea']);
   const steps=[];const w=warmQs();
   if(w.length)steps.push({type:'warm',ids:w});
-  steps.push({sk:variant(core[0])},{sk:variant(oth[0])},{sk:'calm'},{sk:variant(core[1])},{sk:variant(oth[1])},{type:'wrap'});
-  SES={steps,i:-1,seeds:0,played:[]};
-  nextStep();
+  steps.push({type:'choose',opts:[variant(core[0]),variant(core[1])],keep:1},{type:'choose',opts:[variant(oth[0]),variant(oth[1])],left:1},{sk:'calm'},{type:'kept'},{type:'choose',opts:['L',variant(oth[2])]},{type:'wrap'});
+  SES={steps,i:-1,seeds:0,played:[],kept:null,left:null};
+  quest();
 }
 function nextStep(){
   epoch++;R={used:new Set(),force:null,lastWrong:false};
   SES.i++;const st=SES.steps[SES.i];
   if(!st||st.type==='wrap'||remainingMs()<=0)return wrap(remainingMs()<=0&&st&&st.type!=='wrap');
+  if(st.type==='kept'){SES.steps[SES.i]={sk:SES.kept||'number'};SES.i--;return nextStep()}
+  if(st.type==='choose'){st.opts=st.opts.map(x=>x==='L'?(SES.left||'heart'):x);if(st.opts[0]===st.opts[1]){SES.steps[SES.i]={sk:st.opts[0]};SES.i--;return nextStep()}return chooseScreen(st)}
   if(st.type==='warm'){
     CUR={k:'warm',c:'#2a8fd6',sub:''};
     let k=0;
@@ -821,18 +882,21 @@ function wrap(early,redraw){
   if(!redraw){
     addUsage();
     const s=SES||{seeds:0,played:[]};const n=s.played.length;
-    if(SES&&n>0)S.sessions++;save();
-    LASTWRAP={early,seeds:s.seeds,n,tk:pick(n?s.played:['calm'])};
+    let fr=null;if(SES&&n>0)S.sessions++;
+    if(SES&&n>=3&&(S.friends||0)<20){fr=FRIENDS[S.friends||0];S.friends=(S.friends||0)+1}
+    save();
+    LASTWRAP={early,seeds:s.seeds,n,tk:pick(n?s.played:['calm']),fr};
     SES=null;
   }
   VIEW='wrap';const t=T(),w=LASTWRAP,tk=t.teach[w.tk==='story'&&S.age==='4-6'?'rhyme':w.tk];
   app.innerHTML=`<section class="play"><div class="card">
-   <h1 style="font-size:clamp(32px,5vw,48px)">${w.early&&remainingMs()<=0?t.rest:t.great}</h1>
+   ${pipSvg()}<h1 style="font-size:clamp(32px,5vw,48px)">${w.fr?esc(t.foundT(w.fr)):(w.early&&remainingMs()<=0?t.rest:t.great)}</h1>
+   ${w.fr?`<div class="reveal" aria-hidden="true">${w.fr[0]}</div><p class="prompt">${esc(t.moves(w.fr))}${S.friends>=20?' '+esc(t.allFr):''}</p>`:''}
    <p class="prompt">${t.grew(w.seeds,w.n)}</p>
    <div class="story"><b>${t.teachT}</b> ${esc(tk)}</div>
    <p class="sub">${t.tomorrow}</p>
    <button class="btn" id="nx">${t.seeIsle}</button></div></section>`;
-  $('#nx').onclick=home;if(!redraw)say((w.early&&remainingMs()<=0?t.rest:t.great)+' '+t.teachT+' '+tk);
+  $('#nx').onclick=home;if(!redraw){say((w.fr?t.foundT(w.fr)+' '+t.moves(w.fr):(w.early&&remainingMs()<=0?t.rest:t.great))+' '+t.teachT+' '+tk);if(w.fr){snd('up');setTimeout(()=>react(true),300)}}
 }
 
 /* ---------- grown-ups ---------- */
